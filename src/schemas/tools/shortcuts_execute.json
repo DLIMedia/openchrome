@@ -1,0 +1,21 @@
+{
+  "name": "shortcuts_execute",
+  "title": "Run a saved shortcut",
+  "description": "Get the instructions of one of the user's saved shortcuts or workflows so you can carry them out now. Identify it by shortcutId or command (without the leading slash) from shortcuts_list.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "shortcutId": {
+        "type": "string",
+        "description": "Shortcut ID from shortcuts_list."
+      },
+      "command": {
+        "type": "string",
+        "description": "Shortcut command, e.g. \"weekly-report\"."
+      }
+    },
+    "additionalProperties": false
+  },
+  "timeoutMs": 10000,
+  "permission": "none"
+}

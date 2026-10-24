@@ -1,0 +1,80 @@
+{
+  "name": "gif_creator",
+  "title": "Record a GIF",
+  "description": "Record what happens in a tab and export it as an animated GIF, for example to show the user how a task was done. start_recording, then perform actions (each computer or navigate action adds a frame), then stop_recording and export. Export can save the GIF to Downloads or drop it onto a page at coordinate; the result includes an imageId usable with upload_image.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "start_recording",
+          "stop_recording",
+          "export",
+          "clear"
+        ],
+        "description": "What to do."
+      },
+      "tabId": {
+        "type": "integer",
+        "description": "Tab to record. Defaults to the active tab."
+      },
+      "download": {
+        "type": "boolean",
+        "description": "export: save the GIF to the Downloads folder."
+      },
+      "filename": {
+        "type": "string",
+        "description": "export: file name for the download or drop."
+      },
+      "coordinate": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "export: drop the GIF onto the element at [x, y] (screenshot pixels)."
+      },
+      "options": {
+        "type": "object",
+        "description": "export: overlay and quality options.",
+        "properties": {
+          "showClickIndicators": {
+            "type": "boolean",
+            "description": "Mark click positions (default true)."
+          },
+          "showDragPaths": {
+            "type": "boolean",
+            "description": "Draw drag paths (default true)."
+          },
+          "showActionLabels": {
+            "type": "boolean",
+            "description": "Caption each step (default true)."
+          },
+          "showProgressBar": {
+            "type": "boolean",
+            "description": "Show a progress bar (default true)."
+          },
+          "showWatermark": {
+            "type": "boolean",
+            "description": "Show the OpenChrome mark (default true)."
+          },
+          "quality": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "1-30; lower is larger and sharper (default 10)."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "additionalProperties": false
+  },
+  "timeoutMs": 120000,
+  "permission": "read"
+}

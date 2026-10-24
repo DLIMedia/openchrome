@@ -14,10 +14,14 @@
 VERSION     text
 SHA256SUMS  text eol=lf
 
-# Release binaries and archives are stored with Git LFS.
-bin/linux-*/openchrome  filter=lfs diff=lfs merge=lfs -text
-*.exe   filter=lfs diff=lfs merge=lfs -text
-*.zip   filter=lfs diff=lfs merge=lfs -text
-*.msi   filter=lfs diff=lfs merge=lfs -text
-*.png   filter=lfs diff=lfs merge=lfs -text
-*.gif   filter=lfs diff=lfs merge=lfs -text
+# Release binaries and archives in bin/ are stored with Git LFS.
+bin/**/openchrome  filter=lfs diff=lfs merge=lfs -text
+bin/**/*.exe       filter=lfs diff=lfs merge=lfs -text
+bin/**/*.zip       filter=lfs diff=lfs merge=lfs -text
+bin/**/*.msi       filter=lfs diff=lfs merge=lfs -text
+
+# Images in the source (src/) are small; keep them in Git.
+*.png   binary
+*.ico   binary
+*.gif   binary
+*.jpg   binary

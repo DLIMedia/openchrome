@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "OpenChrome",
+  "version": "0.1.0",
+  "description": "Let your AI agent read and act in your real Chrome browser, with your permission.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtX+DaR9U2gpe2KHTktoBUlHuXRPNxRTiqb3VRUv1G4Pa3tNdLk3Hj2XbQEASlDLo3F0VZZ0hilJUH3fzGfzz7EFHhU5TDuWt2zNGZlqkZn2g+3RHvey1eLyTDN8qbphk6pXXedGvubqkQyC/0kEze9bqScSkaf+AGzhC04/DykqlE9HlELIecIyo5GkcECNUj9H/M9+2R32IsaZA0fuI08Io8vbOR0WrvuxoR+za7ydOes2IYlZnIvDDDTPWB0RBVk5Dw63RzXdeMwzfaBM6L+wTP58D0oOsYDAuL7imOrZzj+mNg+Wv0urRxFRgz5tVFDjNC/Xx6Yl6Wd1GEFkBFwIDAQAB",
+  "minimum_chrome_version": "120",
+  "action": {
+    "default_title": "Open OpenChrome"
+  },
+  "background": {
+    "service_worker": "assets/background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage",
+    "scripting",
+    "nativeMessaging",
+    "alarms",
+    "debugger",
+    "sidePanel",
+    "downloads",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "options_page": "options.html",
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+O"
+      },
+      "description": "Open the OpenChrome side panel"
+    }
+  }
+}

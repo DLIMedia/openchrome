@@ -11,6 +11,9 @@ and record what it did, and every new site asks you first.
 It also has its own assistant in Chrome's side panel that works with Anthropic
 or any OpenAI-compatible model (OpenAI, OpenRouter, Ollama, LM Studio, …).
 
+OpenChrome is open source: the complete source code for each release is in
+[`src/`](src/), next to the ready-to-install builds in [`bin/`](bin/).
+
 | | |
 |---|---|
 | **Version** | 0.1.0 (see [CHANGELOG.md](CHANGELOG.md)) |
@@ -38,9 +41,10 @@ or any OpenAI-compatible model (OpenAI, OpenRouter, Ollama, LM Studio, …).
 16. [Troubleshooting](#troubleshooting)
 17. [Privacy](#privacy)
 18. [Versioning](#versioning)
-19. [Repository layout](#repository-layout)
-20. [Support and contact](#support-and-contact)
-21. [License](#license)
+19. [Source code and building](#source-code-and-building)
+20. [Repository layout](#repository-layout)
+21. [Support and contact](#support-and-contact)
+22. [License](#license)
 
 ## How it works
 
@@ -503,17 +507,69 @@ The program and the extension always ship with the same version. Each release
 is tagged `v<version>` in this repository, and [CHANGELOG.md](CHANGELOG.md)
 lists the changes. The current version is in [VERSION](VERSION).
 
+## Source code and building
+
+[`src/`](src/) holds the complete source code of the release in this
+repository (Go program, TypeScript extension, tool schemas, tests, test site
+and packaging). It is a snapshot taken when the release was published, so
+`src/` and `bin/` always match. Developer documentation is in
+[`src/README.md`](src/README.md) and [`src/docs/`](src/docs/), including the
+[architecture](src/docs/architecture.md), [security model](src/docs/security.md),
+[native messaging protocol](src/docs/protocol.md) and
+[testing guide](src/docs/testing.md).
+
+| Folder | Contents |
+|---|---|
+| `src/cmd/openchrome/` | The `openchrome` program's entry point |
+| `src/internal/` | MCP server, native host, local bridge, installer, doctor, logs |
+| `src/apps/extension/` | The Chrome extension (TypeScript, Manifest V3, React UI) |
+| `src/schemas/` | Tool and protocol definitions shared by the program and the extension |
+| `src/test/e2e/` | Playwright end-to-end tests that drive a real Chromium |
+| `src/testbed/` | Local test site used by the tests (forms, widgets, dialogs, iframes…) |
+| `src/packaging/`, `src/scripts/` | Installers and release scripts |
+
+### Building
+
+Requirements: [Go](https://go.dev/dl/) 1.24 or later, [Node.js](https://nodejs.org/)
+22 with [pnpm](https://pnpm.io/) 9 (`corepack enable`), `make`, and `zip` for
+release archives. Building is done on Linux (or macOS); the Windows binaries
+are cross-compiled.
+
+```bash
+cd src
+make install-deps    # pnpm packages and the Playwright Chromium used by the tests
+make build           # bin/openchrome and apps/extension/dist
+make test            # Go and extension unit tests
+make e2e             # end-to-end tests in a real browser (headless)
+make testbed         # serve the test site on http://localhost:8700
+make release         # every binary, the extension zips and SHA256SUMS in dist/
+```
+
+To use your own build: load `src/apps/extension/dist` with **Load unpacked**,
+then run `./bin/openchrome install` and `./bin/openchrome doctor` from `src/`.
+The extension's ID stays `ljohjnkpnajohkcndhgjdlcbhohjpnkl` because its manifest
+pins the public key.
+
+### Contributing
+
+Bug reports and suggestions are welcome as
+[GitHub issues](https://github.com/DLIMedia/openchrome/issues). This repository
+is generated from Darklight Interactive's development repository on every
+release, so `src/` can't take pull requests directly; describe the change in an
+issue (a patch against `src/` is fine) and it will be applied upstream and
+appear in the next release.
+
 ## Repository layout
 
-This repository contains the published releases. It is generated from the
-OpenChrome source repository by its publish script, so changes made here by
-hand are overwritten by the next release.
+This repository contains the published releases and their source. It is
+generated from the OpenChrome development repository by its publish script, so
+changes made here by hand are overwritten by the next release.
 
 ```
 VERSION                      current version
 CHANGELOG.md                 changes per release
 SHA256SUMS                   checksums of the programs, setup and extension under bin/
-LICENSE
+LICENSE, NOTICE              Apache License 2.0 and attribution
 bin/
   install.sh, uninstall.sh   Linux installer and uninstaller
   install.cmd, install.ps1   Windows installer (double-click install.cmd)
@@ -524,6 +580,7 @@ bin/
   windows-amd64/openchrome.exe
   windows-arm64/openchrome.exe
   openchrome-extension.zip   the Chrome extension
+src/                         complete source code of this release
 ```
 
 Binaries and archives are stored with Git LFS. Verify them with
@@ -539,7 +596,11 @@ OpenChrome is developed by **Darklight Interactive**.
 
 ## License
 
-See [LICENSE](LICENSE).
+OpenChrome is licensed under the [Apache License, Version 2.0](LICENSE). You
+may use, modify and distribute it, including commercially, under the terms of
+that license; see [NOTICE](NOTICE) for the attribution to keep with copies.
+The license doesn't grant rights to Darklight Interactive's names or
+trademarks.
 
-Copyright © Darklight Interactive. Chrome is a trademark of Google LLC.
+Copyright © 2026 Darklight Interactive. Chrome is a trademark of Google LLC.
 OpenChrome is not affiliated with or endorsed by Google, Anthropic or OpenCode.

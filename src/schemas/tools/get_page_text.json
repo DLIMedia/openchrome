@@ -1,0 +1,24 @@
+{
+  "name": "get_page_text",
+  "title": "Read page text",
+  "description": "Extract the readable text of a page, preferring the main article or content area over navigation, sidebars and footers. Use it to read or summarize documents and articles. Use read_page instead when you need to interact with elements.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "tabId": {
+        "type": "integer",
+        "description": "Tab to read. Defaults to the active tab."
+      },
+      "max_chars": {
+        "type": "integer",
+        "minimum": 100,
+        "maximum": 500000,
+        "description": "Maximum characters to return (default 50000)."
+      }
+    },
+    "additionalProperties": false
+  },
+  "annotations": { "readOnlyHint": true },
+  "timeoutMs": 30000,
+  "permission": "read"
+}

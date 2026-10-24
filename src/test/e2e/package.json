@@ -1,0 +1,16 @@
+{
+  "name": "@openchrome/e2e",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/chrome": "^0.0.280",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.6.3"
+  }
+}

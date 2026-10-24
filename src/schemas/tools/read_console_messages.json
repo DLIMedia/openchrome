@@ -1,0 +1,42 @@
+{
+  "name": "read_console_messages",
+  "title": "Read console messages",
+  "description": "Read the browser console for a tab: console.log/info/warn/error output, uncaught exceptions and browser warnings such as failed resource loads. Only messages from the tab's current site are returned unless all_sites is true.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "tabId": {
+        "type": "integer",
+        "description": "Tab to read. Defaults to the active tab."
+      },
+      "onlyErrors": {
+        "type": "boolean",
+        "description": "Return only errors and exceptions."
+      },
+      "pattern": {
+        "type": "string",
+        "description": "Regular expression; only matching messages are returned."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000,
+        "description": "Maximum messages, newest last (default 100)."
+      },
+      "clear": {
+        "type": "boolean",
+        "description": "Clear the stored messages after reading."
+      },
+      "all_sites": {
+        "type": "boolean",
+        "description": "Include messages from earlier pages on other sites in this tab."
+      }
+    },
+    "additionalProperties": false
+  },
+  "annotations": {
+    "readOnlyHint": true
+  },
+  "timeoutMs": 20000,
+  "permission": "read"
+}

@@ -1,0 +1,4 @@
+packages:
+  - apps/*
+  - testbed/spa
+  - test/e2e

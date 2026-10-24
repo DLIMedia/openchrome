@@ -1,0 +1,107 @@
+{
+  "name": "computer",
+  "title": "Mouse, keyboard and screenshots",
+  "description": "Control the page with real mouse and keyboard input and take screenshots.\n- screenshot: capture the visible viewport. Coordinates in all other actions use this screenshot's pixel space.\n- left_click, right_click, middle_click, double_click, triple_click, hover: act at coordinate [x, y] or on an element ref (preferred when you have one). modifiers holds keys down during the click, like \"shift\" or \"ctrl+shift\".\n- left_click_drag: drag from start_coordinate to coordinate.\n- type: type text into the focused element (click the field first).\n- key: press keys or chords, space separated, e.g. \"Enter\", \"ctrl+a Backspace\", \"cmd+shift+t\". repeat presses the sequence several times.\n- scroll: scroll_direction up/down/left/right by scroll_amount ticks (default 3) at coordinate (default: viewport center); returns a screenshot.\n- scroll_to: scroll the element ref into view.\n- zoom: return a close-up of region [x0, y0, x1, y1] for reading small text.\n- wait: pause for duration seconds (max 30) while the page updates.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "screenshot",
+          "left_click",
+          "right_click",
+          "middle_click",
+          "double_click",
+          "triple_click",
+          "hover",
+          "left_click_drag",
+          "type",
+          "key",
+          "scroll",
+          "scroll_to",
+          "zoom",
+          "wait"
+        ],
+        "description": "The action to perform."
+      },
+      "tabId": {
+        "type": "integer",
+        "description": "Tab to act on. Defaults to the active tab."
+      },
+      "coordinate": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "[x, y] in screenshot pixels. For left_click_drag this is the end point."
+      },
+      "ref": {
+        "type": "string",
+        "description": "Element ref from read_page or find. Used instead of coordinate for clicks and hover; required for scroll_to."
+      },
+      "start_coordinate": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "Drag start point [x, y] for left_click_drag."
+      },
+      "text": {
+        "type": "string",
+        "description": "Text to type (type) or keys to press (key)."
+      },
+      "modifiers": {
+        "type": "string",
+        "description": "Keys held during a click, e.g. \"ctrl\", \"shift\", \"cmd\", \"ctrl+shift\"."
+      },
+      "repeat": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "Times to repeat the key sequence (key only)."
+      },
+      "scroll_direction": {
+        "type": "string",
+        "enum": [
+          "up",
+          "down",
+          "left",
+          "right"
+        ],
+        "description": "Scroll direction."
+      },
+      "scroll_amount": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20,
+        "description": "Scroll ticks of about 100 pixels (default 3)."
+      },
+      "region": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 4,
+        "maxItems": 4,
+        "description": "[x0, y0, x1, y1] in screenshot pixels for zoom."
+      },
+      "duration": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 30,
+        "description": "Seconds to wait (wait only)."
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "additionalProperties": false
+  },
+  "timeoutMs": 60000,
+  "permission": "click"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "find",
+  "title": "Find elements",
+  "description": "Find elements matching a description such as \"search box\", \"Add to cart button\" or \"price of the first result\". Returns up to 20 matches with their ref, role, name and screenshot coordinates. Faster than reading the whole page when you know what you are looking for.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "What to look for, by purpose or by visible text."
+      },
+      "tabId": {
+        "type": "integer",
+        "description": "Tab to search. Defaults to the active tab."
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "additionalProperties": false
+  },
+  "annotations": {
+    "readOnlyHint": true
+  },
+  "timeoutMs": 45000,
+  "permission": "read"
+}

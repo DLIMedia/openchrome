@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frames &amp; shadow DOM — OpenChrome Testbed</title>
+<link rel="stylesheet" href="/testbed.css">
+<script src="/testbed.js"></script>
+<style>
+  iframe.tb-frame { width: 100%; height: 190px; border: 2px solid #94a3b8; border-radius: 6px; background: #fff; }
+  iframe.tb-frame.cross { border-color: #f97316; }
+  iframe.tb-frame.nested { height: 470px; border-color: #a855f7; }
+  tb-open-card, tb-closed-card, tb-slot-panel { display: block; margin: 10px 0; }
+</style>
+</head>
+<body>
+<header class="tb-topbar">
+  <a class="tb-brand" href="/" data-testid="nav-home">← OpenChrome Testbed</a>
+  <span>Frames &amp; shadow DOM</span>
+</header>
+<main>
+  <h1>Frames &amp; shadow DOM</h1>
+  <p class="lead">Controls inside a same-origin iframe, a cross-origin iframe, a nested iframe, open and closed shadow roots, and slotted content. Child frames report their state to this page with <code>postMessage</code>.</p>
+
+  <section class="card" aria-labelledby="h-same">
+    <h2 id="h-same">Same-origin iframe</h2>
+    <iframe class="tb-frame" id="frame-same" title="Same-origin child frame" src="/frame-child.html?name=same" data-testid="frame-same"></iframe>
+  </section>
+
+  <section class="card" aria-labelledby="h-cross">
+    <h2 id="h-cross">Cross-origin iframe</h2>
+    <p class="hint">Loaded from <span class="mono" id="other-origin" data-testid="other-origin"></span>.</p>
+    <iframe class="tb-frame cross" id="frame-cross" title="Cross-origin child frame" src="about:blank" data-testid="frame-cross"></iframe>
+  </section>
+
+  <section class="card" aria-labelledby="h-nested">
+    <h2 id="h-nested">Nested iframes</h2>
+    <iframe class="tb-frame nested" id="frame-nested" title="Outer child frame containing another frame" src="/frame-child.html?nested=1&amp;name=outer" data-testid="frame-nested"></iframe>
+  </section>
+
+  <section class="card" aria-labelledby="h-shadow">
+    <h2 id="h-shadow">Shadow DOM</h2>
+    <tb-open-card id="open-card" data-testid="open-card"></tb-open-card>
+    <tb-closed-card id="closed-card" data-testid="closed-card"></tb-closed-card>
+    <tb-slot-panel id="slot-panel" data-testid="slot-panel">
+      <span slot="title">Slotted panel title</span>
+      <p>This paragraph and the button below live in the light DOM and are projected into the component's shadow root through slots.</p>
+      <button type="button" id="slotted-btn" data-testid="slotted-btn">Slotted button</button>
+    </tb-slot-panel>
+    <p>Slotted button clicks: <span class="output" id="slotted-count" data-testid="slotted-count">0</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-reports">
+    <h2 id="h-reports">Reports from child frames</h2>
+    <pre id="frame-reports" data-testid="frame-reports"></pre>
+  </section>
+</main>
+<script src="/js/frames.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "description": "Error codes returned by OpenChrome tools and transports. Tool errors are returned to the model as error results whose text starts with [code].",
+  "codes": {
+    "browser_not_connected": "The MCP server cannot reach the browser extension through the native host.",
+    "timeout": "The browser did not answer within the tool's timeout.",
+    "invalid_args": "Tool arguments failed schema validation.",
+    "unknown_tool": "The extension does not implement the requested tool.",
+    "internal_error": "Unexpected failure inside OpenChrome.",
+    "tab_not_found": "The tabId does not refer to an open tab.",
+    "restricted_page": "The page cannot be scripted (chrome://, the Chrome Web Store, other extensions, and similar).",
+    "navigation_failed": "Navigation did not complete.",
+    "debugger_attach_failed": "chrome.debugger could not attach to the tab (for example DevTools is already attached by another extension).",
+    "element_not_found": "A ref or coordinate does not resolve to an element on the page.",
+    "script_error": "Injected or user-supplied JavaScript threw an error.",
+    "dialog_open": "A JavaScript dialog (alert, confirm, prompt, beforeunload) is blocking the page.",
+    "permission_denied": "The user (or policy) denied permission for this action.",
+    "domain_changed": "The tab navigated to a different domain while the action was pending, so the action was cancelled.",
+    "blocked_domain": "The domain is blocked by OpenChrome policy.",
+    "cancelled": "The action was cancelled by the user."
+  }
+}

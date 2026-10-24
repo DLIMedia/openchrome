@@ -1,0 +1,71 @@
+.spa-nav {
+  display: flex;
+  gap: 6px;
+  margin: 12px 0 4px;
+  border-bottom: 1px solid #d9dde3;
+}
+
+.spa-nav a {
+  padding: 8px 14px;
+  border-radius: 6px 6px 0 0;
+  text-decoration: none;
+  color: #1f2937;
+}
+
+.spa-nav a[aria-current='page'] {
+  background: #fff;
+  border: 1px solid #d9dde3;
+  border-bottom-color: #fff;
+  margin-bottom: -1px;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.spa-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .spa-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.spa-form .field {
+  margin-bottom: 12px;
+}
+
+.spa-toggle-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.spa-toggle-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.spa-results {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.spa-results li {
+  padding: 6px 8px;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.spa-success {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}

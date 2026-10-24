@@ -1,0 +1,38 @@
+{
+  "name": "read_network_requests",
+  "title": "Read network requests",
+  "description": "List HTTP requests made by a tab (documents, scripts, XHR/fetch, images, ...) with method, status, type, size and timing, including failures such as CORS errors. Recording starts when OpenChrome first attaches to the tab.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "tabId": {
+        "type": "integer",
+        "description": "Tab to read. Defaults to the active tab."
+      },
+      "urlPattern": {
+        "type": "string",
+        "description": "Only include requests whose URL contains this text."
+      },
+      "onlyFailed": {
+        "type": "boolean",
+        "description": "Only include failed requests and HTTP errors (status >= 400)."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000,
+        "description": "Maximum requests, newest last (default 100)."
+      },
+      "clear": {
+        "type": "boolean",
+        "description": "Clear the stored requests after reading."
+      }
+    },
+    "additionalProperties": false
+  },
+  "annotations": {
+    "readOnlyHint": true
+  },
+  "timeoutMs": 20000,
+  "permission": "read"
+}

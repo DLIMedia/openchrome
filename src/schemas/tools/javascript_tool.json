@@ -1,0 +1,31 @@
+{
+  "name": "javascript_tool",
+  "title": "Run JavaScript in the page",
+  "description": "Run JavaScript in the page's own context (it can read page variables and the DOM) and return the value of the last expression. Top-level await is supported. Use it to read data that is hard to get otherwise; prefer the other tools for interacting. Results are truncated to about 20000 characters.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "javascript_exec"
+        ],
+        "description": "Must be \"javascript_exec\"."
+      },
+      "text": {
+        "type": "string",
+        "description": "JavaScript code to run."
+      },
+      "tabId": {
+        "type": "integer",
+        "description": "Tab to run in. Defaults to the active tab."
+      }
+    },
+    "required": [
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "timeoutMs": 45000,
+  "permission": "execute"
+}

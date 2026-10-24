@@ -1,0 +1,34 @@
+{
+  "name": "form_input",
+  "title": "Fill a form field",
+  "description": "Set the value of a form control by ref: text inputs, textareas, selects (by option value or visible text; pass an array for multi-selects), checkboxes and radios (true/false), date/time/color/range inputs and contenteditable fields. Works with framework-controlled inputs such as React. Faster and more reliable than clicking and typing for plain fields.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "ref": {
+        "type": "string",
+        "description": "Element ref from read_page or find."
+      },
+      "value": {
+        "type": [
+          "string",
+          "number",
+          "boolean",
+          "array"
+        ],
+        "description": "Value to set. Booleans for checkboxes, option text or value for selects."
+      },
+      "tabId": {
+        "type": "integer",
+        "description": "Tab containing the element. Defaults to the active tab."
+      }
+    },
+    "required": [
+      "ref",
+      "value"
+    ],
+    "additionalProperties": false
+  },
+  "timeoutMs": 30000,
+  "permission": "type"
+}

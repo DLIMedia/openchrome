@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic content — OpenChrome Testbed</title>
+<link rel="stylesheet" href="/testbed.css">
+<script src="/testbed.js"></script>
+<style>
+  .slot { min-height: 44px; padding: 6px 0; }
+  .item-list { list-style: none; padding: 0; margin: 8px 0; }
+  .item-list li { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; margin: 4px 0; background: #fff; }
+  .item-list li .name { flex: 1; }
+  .hidden-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .hidden-case { border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; background: #fafafa; }
+  .hidden-case h3 { margin: 0 0 6px; font-size: 0.95rem; }
+  .stage { position: relative; min-height: 44px; display: flex; align-items: center; gap: 8px; }
+  .is-display-none { display: none; }
+  .is-visibility-hidden { visibility: hidden; }
+  .is-opacity-0 { opacity: 0; }
+  .is-offscreen { position: absolute; left: -9999px; top: 0; }
+  .is-zero-size { width: 0; height: 0; padding: 0; border: 0; overflow: hidden; min-width: 0; min-height: 0; }
+  .cover { position: absolute; inset: 0; background: #cbd5e1; z-index: 2; display: flex; align-items: center; justify-content: center; color: #334155; font-size: 13px; border-radius: 6px; }
+  .cover.lowered { z-index: -1; visibility: hidden; }
+  .behind-target { position: relative; z-index: 1; }
+  .hover-text { display: inline-block; padding: 10px 14px; border: 2px solid #94a3b8; border-radius: 6px; background: #f8fafc; }
+</style>
+</head>
+<body>
+<header class="tb-topbar">
+  <a class="tb-brand" href="/" data-testid="nav-home">← OpenChrome Testbed</a>
+  <span>Dynamic content</span>
+</header>
+<main>
+  <h1>Dynamic content</h1>
+  <p class="lead">Elements that appear late, lists that re-render or shuffle, loading spinners, every common way of hiding an element, live regions, and content that changes on hover. All timers are explicit and start only when a button is pressed (except the live counter).</p>
+
+  <section class="card" aria-labelledby="h-appear">
+    <h2 id="h-appear">Delayed elements</h2>
+    <div class="row">
+      <button type="button" data-delay="1" data-testid="appear-1s">Show after 1 second</button>
+      <button type="button" data-delay="3" data-testid="appear-3s">Show after 3 seconds</button>
+      <button type="button" data-delay="10" data-testid="appear-10s">Show after 10 seconds</button>
+    </div>
+    <div class="slot row" id="appear-slot" aria-live="polite"></div>
+    <div class="row">
+      <button type="button" id="start-enable-timer" class="secondary" data-testid="start-enable-timer">Enable the button below in 2 seconds</button>
+      <button type="button" id="delayed-enabled-btn" disabled data-testid="delayed-enabled-btn">Initially disabled</button>
+      <span class="output" id="delayed-enabled-result" data-testid="delayed-enabled-result">0 clicks</span>
+    </div>
+    <div class="row">
+      <button type="button" id="remove-self-btn" class="secondary" data-testid="remove-self-btn">Remove me when clicked</button>
+      <span class="output" id="remove-self-result" data-testid="remove-self-result">present</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-rerender">
+    <h2 id="h-rerender">Re-rendering list</h2>
+    <p class="hint">When enabled, every 2 seconds the whole list is replaced with brand-new DOM nodes that have identical content. The buttons must remain clickable.</p>
+    <div class="row">
+      <label><input type="checkbox" id="rerender-toggle" data-testid="rerender-toggle"> Re-render every 2 seconds</label>
+      <span>Renders: <span class="output" id="rerender-count" data-testid="rerender-count">1</span></span>
+    </div>
+    <ul class="item-list" id="rerender-list" data-testid="rerender-list"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="h-shuffle">
+    <h2 id="h-shuffle">Shuffling list</h2>
+    <div class="row">
+      <button type="button" id="shuffle-btn" data-testid="shuffle-btn">Shuffle list</button>
+      <span>Order: <span class="output" id="shuffle-order" data-testid="shuffle-order"></span></span>
+    </div>
+    <ul class="item-list" id="shuffle-list" data-testid="shuffle-list"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="h-loading">
+    <h2 id="h-loading">Loading spinner</h2>
+    <div class="row">
+      <button type="button" id="load-content-btn" data-testid="load-content-btn">Load content</button>
+    </div>
+    <div class="slot" id="load-slot"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-hidden">
+    <h2 id="h-hidden">Hidden elements</h2>
+    <p class="hint">Each card contains a button hidden a different way, and a toggle that reveals it.</p>
+    <div class="hidden-grid">
+      <div class="hidden-case">
+        <h3>display: none</h3>
+        <div class="stage"><button type="button" class="is-display-none" data-case="display-none" data-testid="hidden-display-none">Hidden button (display none)</button></div>
+        <button type="button" class="secondary" data-reveal="display-none" data-testid="reveal-display-none">Reveal</button>
+      </div>
+      <div class="hidden-case">
+        <h3>visibility: hidden</h3>
+        <div class="stage"><button type="button" class="is-visibility-hidden" data-case="visibility-hidden" data-testid="hidden-visibility-hidden">Hidden button (visibility hidden)</button></div>
+        <button type="button" class="secondary" data-reveal="visibility-hidden" data-testid="reveal-visibility-hidden">Reveal</button>
+      </div>
+      <div class="hidden-case">
+        <h3>opacity: 0</h3>
+        <div class="stage"><button type="button" class="is-opacity-0" data-case="opacity-0" data-testid="hidden-opacity-0">Hidden button (opacity 0)</button></div>
+        <button type="button" class="secondary" data-reveal="opacity-0" data-testid="reveal-opacity-0">Reveal</button>
+      </div>
+      <div class="hidden-case">
+        <h3>aria-hidden="true"</h3>
+        <div class="stage"><button type="button" aria-hidden="true" tabindex="-1" data-case="aria-hidden" data-testid="hidden-aria-hidden">Hidden button (aria-hidden)</button></div>
+        <button type="button" class="secondary" data-reveal="aria-hidden" data-testid="reveal-aria-hidden">Reveal</button>
+      </div>
+      <div class="hidden-case">
+        <h3>inert</h3>
+        <div class="stage" inert id="inert-stage"><button type="button" data-case="inert" data-testid="hidden-inert">Hidden button (inert)</button></div>
+        <button type="button" class="secondary" data-reveal="inert" data-testid="reveal-inert">Reveal</button>
+      </div>
+      <div class="hidden-case">
+        <h3>Offscreen (left: -9999px)</h3>
+        <div class="stage"><button type="button" class="is-offscreen" data-case="offscreen" data-testid="hidden-offscreen">Hidden button (offscreen)</button></div>
+        <button type="button" class="secondary" data-reveal="offscreen" data-testid="reveal-offscreen">Reveal</button>
+      </div>
+      <div class="hidden-case">
+        <h3>Zero size</h3>
+        <div class="stage"><button type="button" class="is-zero-size" data-case="zero-size" data-testid="hidden-zero-size">Hidden button (zero size)</button></div>
+        <button type="button" class="secondary" data-reveal="zero-size" data-testid="reveal-zero-size">Reveal</button>
+      </div>
+      <div class="hidden-case">
+        <h3>Behind another element</h3>
+        <div class="stage">
+          <button type="button" class="behind-target" data-case="behind" data-testid="hidden-behind">Hidden button (behind a cover)</button>
+          <div class="cover" id="behind-cover" data-testid="behind-cover">Cover panel</div>
+        </div>
+        <button type="button" class="secondary" data-reveal="behind" data-testid="reveal-behind">Reveal</button>
+      </div>
+      <div class="hidden-case">
+        <h3>Inside collapsed details</h3>
+        <details id="hidden-details" data-testid="hidden-details-element">
+          <summary data-testid="hidden-details-summary">More options</summary>
+          <div class="stage"><button type="button" data-case="details" data-testid="hidden-details">Hidden button (in details)</button></div>
+        </details>
+        <button type="button" class="secondary" data-reveal="details" data-testid="reveal-details">Reveal</button>
+      </div>
+    </div>
+    <p>Hidden button clicks: <span class="output" id="hidden-clicks" data-testid="hidden-clicks">none</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-live">
+    <h2 id="h-live">Live region and hover text</h2>
+    <p>Seconds since load: <span id="live-counter" aria-live="polite" class="output" data-testid="live-counter">0</span></p>
+    <div class="hover-text" id="hover-text" data-testid="hover-text">Hover over this box</div>
+  </section>
+</main>
+<script src="/js/dynamic.js"></script>
+</body>
+</html>

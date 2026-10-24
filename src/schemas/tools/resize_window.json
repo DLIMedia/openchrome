@@ -1,0 +1,33 @@
+{
+  "name": "resize_window",
+  "title": "Resize the browser window",
+  "description": "Resize the browser window that contains a tab, for example to test a responsive layout.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "width": {
+        "type": "integer",
+        "minimum": 200,
+        "maximum": 10000,
+        "description": "Window width in pixels."
+      },
+      "height": {
+        "type": "integer",
+        "minimum": 200,
+        "maximum": 10000,
+        "description": "Window height in pixels."
+      },
+      "tabId": {
+        "type": "integer",
+        "description": "A tab in the window to resize. Defaults to the active tab."
+      }
+    },
+    "required": [
+      "width",
+      "height"
+    ],
+    "additionalProperties": false
+  },
+  "timeoutMs": 15000,
+  "permission": "none"
+}

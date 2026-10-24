@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Child frame — OpenChrome Testbed</title>
+<link rel="stylesheet" href="/testbed.css">
+<script src="/testbed.js"></script>
+<style>
+  body { padding: 0; background: #fff; }
+  main { padding: 10px 14px; max-width: none; }
+  h1 { font-size: 1.1rem; margin: 0 0 4px; }
+  p.lead { font-size: 13px; margin-bottom: 6px; }
+  .nested-frame { width: 100%; height: 260px; border: 2px dashed #a855f7; border-radius: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="child-title">Child frame</h1>
+  <p class="lead" id="child-desc">This document is loaded inside an iframe. Origin: <span class="mono" id="child-origin" data-testid="child-origin"></span>. <a href="/" data-testid="child-home" target="_top">Testbed index</a></p>
+  <form id="child-form" data-testid="child-form" class="row" style="margin:0">
+    <label for="child-input">Child name</label>
+    <input id="child-input" name="childName" data-testid="child-input">
+    <label><input type="checkbox" id="child-check" data-testid="child-check"> Remember me</label>
+    <button type="submit" data-testid="child-submit">Save in frame</button>
+  </form>
+  <div class="row">
+    <button type="button" id="child-btn" data-testid="child-btn">Child button</button>
+    <span>Clicks: <span class="output" id="child-count" data-testid="child-count">0</span></span>
+    <span>Saved: <span class="output" id="child-result" data-testid="child-result">nothing</span></span>
+  </div>
+  <div id="nested-slot"></div>
+</main>
+<script src="/js/frame-child.js"></script>
+</body>
+</html>

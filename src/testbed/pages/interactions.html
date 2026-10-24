@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactions — OpenChrome Testbed</title>
+<link rel="stylesheet" href="/testbed.css">
+<script src="/testbed.js"></script>
+<style>
+  .target-box { display: inline-flex; align-items: center; justify-content: center; min-width: 200px; min-height: 70px; padding: 10px; border: 2px solid #94a3b8; border-radius: 8px; background: #f8fafc; user-select: none; cursor: pointer; }
+  .context-area { height: 120px; display: flex; align-items: center; justify-content: center; border: 2px dashed #94a3b8; border-radius: 8px; background: #f8fafc; }
+  .context-menu { position: absolute; z-index: 1000; list-style: none; margin: 0; padding: 4px 0; background: #fff; border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.18); min-width: 160px; }
+  .context-menu button { display: block; width: 100%; text-align: left; border: none; border-radius: 0; background: #fff; color: var(--text); }
+  .context-menu button:hover, .context-menu button:focus { background: #dbeafe; }
+
+  .hover-menu { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
+  .hover-menu > li { position: relative; }
+  .hover-menu .trigger { display: inline-block; padding: 8px 14px; background: #334155; color: #fff; border-radius: 6px; cursor: default; }
+  .hover-menu .submenu { display: none; position: absolute; left: 0; top: 100%; padding: 6px 0 0; list-style: none; margin: 0; z-index: 30; }
+  .hover-menu .submenu-inner { background: #fff; border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 6px 16px rgba(0,0,0,.12); min-width: 170px; padding: 4px 0; }
+  .hover-menu li:hover > .submenu, .hover-menu li:focus-within > .submenu { display: block; }
+  .hover-menu .submenu button { display: block; width: 100%; text-align: left; border: none; border-radius: 0; background: #fff; color: var(--text); }
+  .hover-menu .submenu button:hover { background: #dbeafe; }
+
+  .dnd { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .dnd-card { padding: 10px 12px; margin: 6px 0; border-radius: 6px; background: #fff; border: 1px solid #cbd5e1; cursor: grab; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .dnd-card.dragging { opacity: .5; }
+
+  .sortable { list-style: none; margin: 0; padding: 0; width: 320px; user-select: none; }
+  .sortable li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin: 4px 0; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; cursor: grab; touch-action: none; }
+  .sortable li.lifted { position: relative; z-index: 5; box-shadow: 0 6px 16px rgba(0,0,0,.18); cursor: grabbing; background: #eff6ff; }
+  .sortable .handle { color: #64748b; }
+
+  canvas { border: 1px solid #94a3b8; border-radius: 4px; background: #fff; touch-action: none; display: block; }
+
+  .keypad { min-height: 120px; padding: 10px; border: 2px solid #94a3b8; border-radius: 8px; background: #f8fafc; }
+  .keypad:focus { border-color: var(--accent); outline: none; background: #eff6ff; }
+  .keylog { max-height: 150px; overflow: auto; margin: 8px 0 0; padding-left: 20px; font-family: ui-monospace, monospace; font-size: 13px; }
+
+  .overlay-wrap { position: relative; display: inline-block; padding: 10px; }
+  .overlay { position: absolute; inset: 0; background: transparent; z-index: 10; }
+  .partial-overlay { position: absolute; top: 0; bottom: 0; left: 0; width: 50%; background: rgba(220, 38, 38, .12); z-index: 10; }
+
+  .tiny-btn { width: 6px; height: 6px; min-width: 0; min-height: 0; padding: 0; border: none; border-radius: 0; background: #dc2626; display: inline-block; vertical-align: middle; }
+  .edge-row { height: 44px; }
+  .edge-btn { position: absolute; right: 0; margin: 0; border-radius: 6px 0 0 6px; }
+
+  .moving-area { position: relative; height: 140px; border: 1px dashed #94a3b8; border-radius: 8px; }
+  .moving-btn { position: absolute; transition: none; }
+</style>
+</head>
+<body>
+<header class="tb-topbar">
+  <a class="tb-brand" href="/" data-testid="nav-home">← OpenChrome Testbed</a>
+  <span>Interactions</span>
+</header>
+<main>
+  <h1>Interactions</h1>
+  <p class="lead">Mouse, pointer and keyboard targets: single, double and triple clicks, right-click menus, hover-only menus, HTML5 and pointer-based dragging, canvases, key capture, obscured buttons, tiny, edge and moving targets.</p>
+
+  <section class="card" aria-labelledby="h-clicks">
+    <h2 id="h-clicks">Clicks</h2>
+    <div class="row">
+      <button type="button" id="click-counter" data-testid="click-counter">Click me</button>
+      <span>Clicked <span class="output" id="click-count" data-testid="click-count">0</span> times</span>
+    </div>
+    <div class="row">
+      <div class="target-box" id="dblclick-target" tabindex="0" role="button" aria-label="Double-click target" data-testid="dblclick-target">Double-click me</div>
+      <span>Double-clicks: <span class="output" id="dblclick-count" data-testid="dblclick-count">0</span></span>
+    </div>
+    <p id="triple-click-para" data-testid="triple-click-para">Triple-click this sentence to select the whole paragraph: the quick brown fox jumps over the lazy dog.</p>
+    <p>Selected after triple-click: <span class="output" id="triple-click-selection" data-testid="triple-click-selection">none</span></p>
+    <div class="row">
+      <div class="target-box" id="modifier-target" tabindex="0" role="button" aria-label="Modifier and button click target" data-testid="modifier-target">Click with Shift / Ctrl / Alt, or middle-click</div>
+      <span>Last: <span class="output" id="modifier-result" data-testid="modifier-result">none</span></span>
+    </div>
+    <div class="row">
+      <button type="button" id="hold-btn" data-testid="hold-btn">Press and hold for 1 second</button>
+      <span class="output" id="hold-result" data-testid="hold-result">not held</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-context">
+    <h2 id="h-context">Right-click context menu</h2>
+    <div class="context-area" id="context-area" data-testid="context-area">Right-click anywhere in this box</div>
+    <ul class="context-menu" id="context-menu" role="menu" aria-label="File options" hidden data-testid="context-menu">
+      <li role="none"><button type="button" role="menuitem" data-action="copy" data-testid="context-copy">Copy link</button></li>
+      <li role="none"><button type="button" role="menuitem" data-action="rename" data-testid="context-rename">Rename</button></li>
+      <li role="none"><button type="button" role="menuitem" data-action="delete" data-testid="context-delete">Delete</button></li>
+    </ul>
+    <p>Context action: <span class="output" id="context-result" data-testid="context-result">none</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-hover">
+    <h2 id="h-hover">Hover-only menu</h2>
+    <p class="hint">The submenu only appears while the pointer is over "Products" (CSS :hover).</p>
+    <ul class="hover-menu" data-testid="hover-menu">
+      <li>
+        <span class="trigger" id="hover-menu-trigger" data-testid="hover-menu-trigger">Products ▾</span>
+        <ul class="submenu" aria-label="Products">
+          <li class="submenu-inner">
+            <button type="button" data-item="laptops" data-testid="hover-item-laptops">Laptops</button>
+            <button type="button" data-item="phones" data-testid="hover-item-phones">Phones</button>
+            <button type="button" data-item="tablets" data-testid="hover-item-tablets">Tablets</button>
+          </li>
+        </ul>
+      </li>
+      <li><span class="trigger">Support</span></li>
+    </ul>
+    <p>Chosen product: <span class="output" id="hover-menu-result" data-testid="hover-menu-result">none</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-dnd">
+    <h2 id="h-dnd">HTML5 drag and drop</h2>
+    <p class="hint">Drag the cards between the two columns (uses <code>draggable</code> and the DataTransfer API).</p>
+    <div class="dnd">
+      <div>
+        <h3 id="zone-todo-label">To do</h3>
+        <div class="zone" id="zone-todo" aria-labelledby="zone-todo-label" data-zone="todo" data-testid="zone-todo">
+          <div class="dnd-card" draggable="true" id="card-a" data-testid="card-a">Write report</div>
+          <div class="dnd-card" draggable="true" id="card-b" data-testid="card-b">Review pull request</div>
+          <div class="dnd-card" draggable="true" id="card-c" data-testid="card-c">Book flights</div>
+        </div>
+      </div>
+      <div>
+        <h3 id="zone-done-label">Done</h3>
+        <div class="zone" id="zone-done" aria-labelledby="zone-done-label" data-zone="done" data-testid="zone-done"></div>
+      </div>
+    </div>
+    <p>Placement: <span class="output" id="dnd-result" data-testid="dnd-result"></span></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-sortable">
+    <h2 id="h-sortable">Sortable list (pointer events)</h2>
+    <p class="hint">Press on an item, drag it up or down, and release. Implemented with pointerdown/pointermove/pointerup, not HTML5 drag and drop.</p>
+    <ul class="sortable" id="sortable-list" aria-label="Priority order" data-testid="sortable-list">
+      <li data-id="alpha" data-testid="sortable-item-alpha"><span class="handle" aria-hidden="true">⠿</span>Alpha</li>
+      <li data-id="bravo" data-testid="sortable-item-bravo"><span class="handle" aria-hidden="true">⠿</span>Bravo</li>
+      <li data-id="charlie" data-testid="sortable-item-charlie"><span class="handle" aria-hidden="true">⠿</span>Charlie</li>
+      <li data-id="delta" data-testid="sortable-item-delta"><span class="handle" aria-hidden="true">⠿</span>Delta</li>
+      <li data-id="echo" data-testid="sortable-item-echo"><span class="handle" aria-hidden="true">⠿</span>Echo</li>
+    </ul>
+    <p>Order: <span class="output" id="sortable-order" data-testid="sortable-order"></span></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-canvas">
+    <h2 id="h-canvas">Canvases</h2>
+    <div class="grid">
+      <div>
+        <h3 id="drawing-label">Drawing pad</h3>
+        <canvas id="drawing-pad" width="400" height="300" style="width:400px;height:300px" aria-labelledby="drawing-label" data-testid="drawing-pad"></canvas>
+        <div class="row">
+          <button type="button" class="secondary" id="drawing-clear" data-testid="drawing-clear">Clear drawing</button>
+          <span>Strokes: <span class="output" id="drawing-strokes" data-testid="drawing-strokes">0</span></span>
+        </div>
+        <p class="hint mono" id="drawing-last" data-testid="drawing-last">No strokes yet</p>
+      </div>
+      <div>
+        <h3 id="grid-label">Click target grid</h3>
+        <canvas id="grid-canvas" width="400" height="300" style="width:400px;height:300px" aria-labelledby="grid-label" data-testid="grid-canvas"></canvas>
+        <p>Clicked at: <span class="output" id="grid-result" data-testid="grid-result">none</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-keys">
+    <h2 id="h-keys">Keyboard capture pad</h2>
+    <div class="keypad" id="keypad" tabindex="0" role="application" aria-label="Keyboard capture pad" aria-describedby="keypad-help" data-testid="keypad">
+      <span id="keypad-help">Click here, then press keys. Every key combination is listed (Tab still moves focus).</span>
+      <div>Last combo: <span class="output" id="keypad-last" data-testid="keypad-last">none</span> · repeats: <span class="output" id="keypad-repeats" data-testid="keypad-repeats">0</span></div>
+      <ol class="keylog" id="keypad-log" data-testid="keypad-log"></ol>
+    </div>
+    <button type="button" class="secondary" id="keypad-clear" data-testid="keypad-clear" style="margin-top:8px">Clear key log</button>
+  </section>
+
+  <section class="card" aria-labelledby="h-obscured">
+    <h2 id="h-obscured">Obscured targets</h2>
+    <div class="row">
+      <div class="overlay-wrap">
+        <button type="button" id="covered-btn" data-testid="covered-btn">Covered button</button>
+        <div class="overlay" id="overlay" data-testid="overlay"></div>
+      </div>
+      <span class="hint">A transparent overlay sits on top of this button.</span>
+    </div>
+    <div class="row">
+      <div class="overlay-wrap" style="padding:0">
+        <button type="button" id="partial-covered-btn" data-testid="partial-covered-btn" style="width:240px">Partially covered button</button>
+        <div class="partial-overlay" id="partial-overlay" data-testid="partial-overlay"></div>
+      </div>
+      <span class="hint">The left half is covered (tinted red); the right half is clickable.</span>
+    </div>
+    <p>Hits: <span class="output" id="obscured-result" data-testid="obscured-result">none</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-awkward">
+    <h2 id="h-awkward">Awkward targets</h2>
+    <div class="row">
+      <span>Tiny 6×6 button:</span>
+      <button type="button" class="tiny-btn" id="tiny-btn" aria-label="Tiny button" title="Tiny button" data-testid="tiny-btn"></button>
+      <span>clicks: <span class="output" id="tiny-count" data-testid="tiny-count">0</span></span>
+    </div>
+    <p>Button flush against the right edge of the viewport (clicks: <span class="output" id="edge-count" data-testid="edge-count">0</span>):</p>
+    <div class="edge-row"><button type="button" class="edge-btn" id="edge-btn" data-testid="edge-btn">Edge</button></div>
+    <p>Moving target — it jumps away the first time the pointer reaches it:</p>
+    <div class="moving-area" id="moving-area">
+      <button type="button" class="moving-btn" id="moving-btn" style="left:20px;top:20px" data-testid="moving-btn">Catch me</button>
+    </div>
+    <p>Moves: <span class="output" id="moving-moves" data-testid="moving-moves">0</span> · successful clicks: <span class="output" id="moving-clicks" data-testid="moving-clicks">0</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-selection">
+    <h2 id="h-selection">Text selection</h2>
+    <p id="selection-para" data-testid="selection-para">Select any part of this text by dragging across it, double-clicking a word, or using Shift with the arrow keys. Oranges, lemons and limes are all citrus fruits.</p>
+    <p>Current selection: <span class="output" id="selection-output" data-testid="selection-output">none</span></p>
+  </section>
+</main>
+<script src="/js/interactions.js"></script>
+</body>
+</html>

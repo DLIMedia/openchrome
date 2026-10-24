@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARIA widgets — OpenChrome Testbed</title>
+<link rel="stylesheet" href="/testbed.css">
+<script src="/testbed.js"></script>
+<style>
+  .div-button { display: inline-block; padding: 7px 14px; border-radius: 6px; background: #0f766e; color: #fff; cursor: pointer; user-select: none; }
+  .div-button:hover { background: #115e59; }
+
+  .combo { position: relative; width: 280px; }
+  .combo input { width: 100%; }
+  .listbox { list-style: none; margin: 0; padding: 4px 0; border: 1px solid #b8bfc9; border-radius: 6px; background: #fff; max-height: 220px; overflow: auto; }
+  .combo .listbox { position: absolute; left: 0; right: 0; top: calc(100% + 2px); z-index: 20; box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+  .listbox [role=option] { padding: 4px 10px; cursor: pointer; }
+  .listbox [role=option]:hover { background: #f1f5f9; }
+  .listbox [role=option][aria-selected=true] { background: #dbeafe; font-weight: 600; }
+  .listbox [role=option].active { outline: 2px solid var(--accent); outline-offset: -2px; }
+  #fruit-listbox { width: 220px; }
+  #fruit-listbox:focus-visible { outline: 2px solid var(--accent); }
+
+  [role=tablist] { display: flex; gap: 4px; border-bottom: 1px solid var(--border); }
+  [role=tab] { background: transparent; color: var(--text); border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0; }
+  [role=tab]:hover { background: #f1f5f9; }
+  [role=tab][aria-selected=true] { background: #fff; border-color: var(--border); color: var(--accent); font-weight: 600; margin-bottom: -1px; }
+  [role=tabpanel] { padding: 12px 4px; }
+
+  .menu-wrap { position: relative; display: inline-block; }
+  [role=menu] { position: absolute; top: calc(100% + 4px); left: 0; min-width: 180px; list-style: none; margin: 0; padding: 4px 0; background: #fff; border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 6px 16px rgba(0,0,0,.12); z-index: 20; }
+  [role=menuitem] { padding: 6px 12px; cursor: pointer; }
+  [role=menuitem]:hover, [role=menuitem]:focus { background: #dbeafe; outline: none; }
+
+  .switch { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text); border: none; padding: 4px; }
+  .switch:hover { background: transparent; }
+  .switch .track { width: 40px; height: 22px; border-radius: 11px; background: #9ca3af; position: relative; transition: background .15s; }
+  .switch .thumb { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .15s; }
+  .switch[aria-checked=true] .track { background: var(--ok); }
+  .switch[aria-checked=true] .thumb { left: 20px; }
+
+  .slider-wrap { display: flex; align-items: center; gap: 12px; }
+  .slider-track { position: relative; width: 300px; height: 8px; background: #d1d5db; border-radius: 4px; cursor: pointer; touch-action: none; }
+  .slider-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 4px; }
+  [role=slider] { position: absolute; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); cursor: grab; touch-action: none; }
+
+  [role=tree], [role=group] { list-style: none; padding-left: 0; margin: 0; }
+  [role=group] { padding-left: 22px; }
+  [role=treeitem] > .tree-label { display: inline-block; padding: 2px 6px; border-radius: 4px; cursor: pointer; }
+  [role=treeitem]:focus { outline: none; }
+  [role=treeitem]:focus > .tree-label { outline: 2px solid var(--accent); }
+  [role=treeitem][aria-selected=true] > .tree-label { background: #dbeafe; }
+  [role=treeitem][aria-expanded=false] > [role=group] { display: none; }
+  .tree-label::before { display: inline-block; width: 1em; content: ""; }
+  [role=treeitem][aria-expanded=false] > .tree-label::before { content: "▸"; }
+  [role=treeitem][aria-expanded=true] > .tree-label::before { content: "▾"; }
+
+  .accordion h3 { margin: 0; }
+  .accordion h3 button { width: 100%; text-align: left; background: #f8fafc; color: var(--text); border: 1px solid var(--border); border-radius: 0; margin-top: -1px; }
+  .accordion h3 button:hover { background: #eef2f7; }
+  .accordion h3 button[aria-expanded=true] { font-weight: 600; }
+  .accordion .panel { border: 1px solid var(--border); border-top: none; padding: 8px 14px; }
+
+  dialog { border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; min-width: 320px; }
+  dialog::backdrop { background: rgba(15, 23, 42, .45); }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, .45); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+  .modal-backdrop[hidden] { display: none; }
+  .modal { background: #fff; border-radius: 10px; padding: 18px 22px; width: 380px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+
+  .tooltip-wrap { position: relative; display: inline-block; }
+  [role=tooltip] { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); background: #111827; color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 13px; white-space: nowrap; }
+  [role=tooltip][hidden] { display: none; }
+
+  .toast-region { position: fixed; top: 16px; right: 16px; z-index: 1100; }
+  .toast { background: #14532d; color: #fff; padding: 10px 16px; border-radius: 6px; box-shadow: 0 6px 16px rgba(0,0,0,.2); }
+
+  .stars { display: inline-flex; gap: 2px; border: none; padding: 0; }
+  .stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .stars label { font-size: 28px; color: #d1d5db; cursor: pointer; line-height: 1; }
+  .stars input:checked + label, .stars label:has(~ input:checked) { color: #f59e0b; }
+  .stars label:hover { color: #fbbf24; }
+  .stars input:focus-visible + label { outline: 2px solid var(--accent); }
+</style>
+</head>
+<body>
+<header class="tb-topbar">
+  <a class="tb-brand" href="/" data-testid="nav-home">← OpenChrome Testbed</a>
+  <span>ARIA widgets</span>
+</header>
+<main>
+  <h1>ARIA widgets</h1>
+  <p class="lead">Custom widgets built with ARIA roles and full keyboard support, next to their native HTML equivalents. Each widget reports its state to <code>window.__testbed</code>.</p>
+
+  <section class="card" aria-labelledby="h-divbutton">
+    <h2 id="h-divbutton">Custom button (div with role=button)</h2>
+    <div class="row">
+      <div role="button" tabindex="0" class="div-button" id="div-button" data-testid="div-button">Archive message</div>
+      <span>Activated <span class="output" id="div-button-count" data-testid="div-button-count">0</span> times</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-combo">
+    <h2 id="h-combo">Combobox with autocomplete</h2>
+    <label for="state-combobox" id="state-label">US state</label>
+    <div class="combo">
+      <input id="state-combobox" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="state-listbox" autocomplete="off" placeholder="Start typing a state…" data-testid="state-combobox">
+      <ul id="state-listbox" role="listbox" aria-labelledby="state-label" class="listbox" hidden data-testid="state-listbox"></ul>
+    </div>
+    <p>Selected state: <span class="output" id="state-selected" data-testid="state-selected">none</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-listbox">
+    <h2 id="h-listbox">Listbox (single select)</h2>
+    <p id="fruit-label">Favorite fruit</p>
+    <ul id="fruit-listbox" role="listbox" tabindex="0" aria-labelledby="fruit-label" class="listbox" data-testid="fruit-listbox">
+      <li role="option" id="fruit-apple" aria-selected="false" data-testid="fruit-option-apple">Apple</li>
+      <li role="option" id="fruit-banana" aria-selected="false" data-testid="fruit-option-banana">Banana</li>
+      <li role="option" id="fruit-cherry" aria-selected="false" data-testid="fruit-option-cherry">Cherry</li>
+      <li role="option" id="fruit-grape" aria-selected="false" data-testid="fruit-option-grape">Grape</li>
+      <li role="option" id="fruit-mango" aria-selected="false" data-testid="fruit-option-mango">Mango</li>
+      <li role="option" id="fruit-orange" aria-selected="false" data-testid="fruit-option-orange">Orange</li>
+    </ul>
+    <p>Selected fruit: <span class="output" id="fruit-selected" data-testid="fruit-selected">none</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-tabs">
+    <h2 id="h-tabs">Tabs</h2>
+    <div role="tablist" aria-label="Account settings" id="tablist" data-testid="tablist">
+      <button type="button" role="tab" id="tab-profile" aria-selected="true" aria-controls="tabpanel-profile" tabindex="0" data-testid="tab-profile">Profile</button>
+      <button type="button" role="tab" id="tab-security" aria-selected="false" aria-controls="tabpanel-security" tabindex="-1" data-testid="tab-security">Security</button>
+      <button type="button" role="tab" id="tab-billing" aria-selected="false" aria-controls="tabpanel-billing" tabindex="-1" data-testid="tab-billing">Billing</button>
+    </div>
+    <div role="tabpanel" id="tabpanel-profile" aria-labelledby="tab-profile" tabindex="0" data-testid="tabpanel-profile">
+      <p>Your public profile is visible to everyone in your organization.</p>
+      <label for="display-name">Display name</label> <input id="display-name" value="Ada L." data-testid="display-name">
+    </div>
+    <div role="tabpanel" id="tabpanel-security" aria-labelledby="tab-security" tabindex="0" hidden data-testid="tabpanel-security">
+      <p>Two-factor authentication is <strong>enabled</strong>. Last password change: 42 days ago.</p>
+      <button type="button" class="secondary" data-testid="rotate-keys-btn">Rotate recovery codes</button>
+    </div>
+    <div role="tabpanel" id="tabpanel-billing" aria-labelledby="tab-billing" tabindex="0" hidden data-testid="tabpanel-billing">
+      <p>Current plan: Team ($12 per seat per month). Next invoice on the 1st.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-menu">
+    <h2 id="h-menu">Menu button</h2>
+    <div class="menu-wrap">
+      <button type="button" id="menu-button" aria-haspopup="menu" aria-expanded="false" aria-controls="file-menu" data-testid="menu-button">File actions ▾</button>
+      <ul role="menu" id="file-menu" aria-labelledby="menu-button" hidden data-testid="menu">
+        <li role="menuitem" tabindex="-1" data-action="new" data-testid="menuitem-new">New file</li>
+        <li role="menuitem" tabindex="-1" data-action="open" data-testid="menuitem-open">Open…</li>
+        <li role="menuitem" tabindex="-1" data-action="duplicate" data-testid="menuitem-duplicate">Duplicate</li>
+        <li role="menuitem" tabindex="-1" data-action="rename" data-testid="menuitem-rename">Rename</li>
+        <li role="menuitem" tabindex="-1" data-action="delete" data-testid="menuitem-delete">Move to trash</li>
+      </ul>
+    </div>
+    <p>Last action: <span class="output" id="menu-result" data-testid="menu-result">none</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-switch">
+    <h2 id="h-switch">Switches</h2>
+    <div class="row">
+      <button type="button" role="switch" aria-checked="false" class="switch" id="dark-mode-switch" data-testid="dark-mode-switch">
+        <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+        <span>Dark mode</span>
+      </button>
+      <div role="switch" aria-checked="true" tabindex="0" class="switch" id="wifi-switch" aria-labelledby="wifi-label" data-testid="wifi-switch">
+        <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+        <span id="wifi-label">Wi-Fi</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-slider">
+    <h2 id="h-slider">Custom slider</h2>
+    <div class="slider-wrap">
+      <span id="volume-label">Volume</span>
+      <div class="slider-track" id="volume-track" data-testid="volume-track">
+        <div class="slider-fill" id="volume-fill"></div>
+        <div role="slider" id="volume-slider" tabindex="0" aria-labelledby="volume-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%" data-testid="volume-slider"></div>
+      </div>
+      <span class="output" id="volume-value" data-testid="volume-value">50</span>
+    </div>
+    <p class="hint">Arrow keys ±1, Page Up/Down ±10, Home/End for min/max, or drag the thumb / click the track.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-tree">
+    <h2 id="h-tree">Tree view</h2>
+    <ul role="tree" aria-labelledby="h-tree" id="tree" data-testid="tree">
+      <li role="treeitem" aria-expanded="false" aria-selected="false" tabindex="0" data-testid="treeitem-documents"><span class="tree-label">Documents</span>
+        <ul role="group">
+          <li role="treeitem" aria-selected="false" tabindex="-1" data-testid="treeitem-resume"><span class="tree-label">Resume.pdf</span></li>
+          <li role="treeitem" aria-expanded="false" aria-selected="false" tabindex="-1" data-testid="treeitem-taxes"><span class="tree-label">Taxes</span>
+            <ul role="group">
+              <li role="treeitem" aria-selected="false" tabindex="-1" data-testid="treeitem-taxes-2024"><span class="tree-label">2024.pdf</span></li>
+              <li role="treeitem" aria-selected="false" tabindex="-1" data-testid="treeitem-taxes-2025"><span class="tree-label">2025.pdf</span></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li role="treeitem" aria-expanded="false" aria-selected="false" tabindex="-1" data-testid="treeitem-pictures"><span class="tree-label">Pictures</span>
+        <ul role="group">
+          <li role="treeitem" aria-selected="false" tabindex="-1" data-testid="treeitem-beach"><span class="tree-label">beach.jpg</span></li>
+          <li role="treeitem" aria-selected="false" tabindex="-1" data-testid="treeitem-family"><span class="tree-label">family.png</span></li>
+        </ul>
+      </li>
+      <li role="treeitem" aria-selected="false" tabindex="-1" data-testid="treeitem-notes"><span class="tree-label">notes.txt</span></li>
+    </ul>
+    <p>Selected: <span class="output" id="tree-selected" data-testid="tree-selected">none</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-accordion">
+    <h2 id="h-accordion">Accordion</h2>
+    <div class="accordion" id="accordion">
+      <h3><button type="button" aria-expanded="false" aria-controls="acc-panel-shipping" id="acc-btn-shipping" data-testid="accordion-btn-shipping">Shipping</button></h3>
+      <div class="panel" id="acc-panel-shipping" role="region" aria-labelledby="acc-btn-shipping" hidden data-testid="accordion-panel-shipping">Orders ship within two business days. Free shipping over $50.</div>
+      <h3><button type="button" aria-expanded="false" aria-controls="acc-panel-returns" id="acc-btn-returns" data-testid="accordion-btn-returns">Returns</button></h3>
+      <div class="panel" id="acc-panel-returns" role="region" aria-labelledby="acc-btn-returns" hidden data-testid="accordion-panel-returns">Return any item within 30 days for a full refund. Return code: RET-30.</div>
+      <h3><button type="button" aria-expanded="false" aria-controls="acc-panel-warranty" id="acc-btn-warranty" data-testid="accordion-btn-warranty">Warranty</button></h3>
+      <div class="panel" id="acc-panel-warranty" role="region" aria-labelledby="acc-btn-warranty" hidden data-testid="accordion-panel-warranty">All products carry a two-year limited warranty.</div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-details">
+    <h2 id="h-details">Native details / summary</h2>
+    <details id="details-faq" data-testid="details-faq">
+      <summary data-testid="details-summary">How do I reset my password?</summary>
+      <p>Open Settings, choose Security, then select "Reset password". The reset code is <strong>PW-RESET-77</strong>.</p>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="h-dialogs">
+    <h2 id="h-dialogs">Modal dialogs</h2>
+    <div class="row">
+      <button type="button" id="open-native-dialog" data-testid="open-native-dialog">Open native dialog</button>
+      <span>Result: <span class="output" id="native-dialog-result" data-testid="native-dialog-result">none</span></span>
+    </div>
+    <dialog id="native-dialog" aria-labelledby="native-dialog-title" data-testid="native-dialog">
+      <form method="dialog">
+        <h2 id="native-dialog-title">Confirm details</h2>
+        <p><label for="native-dialog-name">Your name</label><br><input id="native-dialog-name" name="name" data-testid="native-dialog-name"></p>
+        <div class="row">
+          <button value="confirm" data-testid="native-dialog-confirm">Confirm</button>
+          <button value="cancel" class="secondary" formnovalidate data-testid="native-dialog-cancel">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="row">
+      <button type="button" id="open-custom-modal" data-testid="open-custom-modal">Open custom modal</button>
+      <span>Result: <span class="output" id="custom-modal-result" data-testid="custom-modal-result">none</span></span>
+    </div>
+    <div class="modal-backdrop" id="custom-modal-backdrop" hidden data-testid="custom-modal-backdrop">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="custom-modal-title" aria-describedby="custom-modal-desc" id="custom-modal" data-testid="custom-modal">
+        <h2 id="custom-modal-title">Subscribe to updates</h2>
+        <p id="custom-modal-desc">Focus stays inside this dialog. Press Escape to close.</p>
+        <p><label for="custom-modal-email">Email for updates</label><br><input id="custom-modal-email" type="email" data-testid="custom-modal-email" style="width:100%"></p>
+        <div class="row">
+          <button type="button" id="custom-modal-subscribe" data-testid="custom-modal-subscribe">Subscribe</button>
+          <button type="button" class="secondary" id="custom-modal-close" data-testid="custom-modal-close">Close</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-tooltip">
+    <h2 id="h-tooltip">Tooltip and toast</h2>
+    <div class="row">
+      <span class="tooltip-wrap">
+        <button type="button" class="secondary" id="tooltip-trigger" aria-describedby="tooltip" data-testid="tooltip-trigger">Help</button>
+        <span role="tooltip" id="tooltip" hidden data-testid="tooltip">Opens the help center in a side panel</span>
+      </span>
+      <button type="button" id="toast-trigger" data-testid="toast-trigger">Save settings (shows toast)</button>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-rating">
+    <h2 id="h-rating">Star rating</h2>
+    <fieldset class="stars" id="rating" data-testid="rating">
+      <legend class="visually-hidden">Rate this product</legend>
+      <input type="radio" name="rating" id="rating-1" value="1" data-testid="rating-1"><label for="rating-1" title="1 star"><span aria-hidden="true">★</span><span class="visually-hidden">1 star</span></label>
+      <input type="radio" name="rating" id="rating-2" value="2" data-testid="rating-2"><label for="rating-2" title="2 stars"><span aria-hidden="true">★</span><span class="visually-hidden">2 stars</span></label>
+      <input type="radio" name="rating" id="rating-3" value="3" data-testid="rating-3"><label for="rating-3" title="3 stars"><span aria-hidden="true">★</span><span class="visually-hidden">3 stars</span></label>
+      <input type="radio" name="rating" id="rating-4" value="4" data-testid="rating-4"><label for="rating-4" title="4 stars"><span aria-hidden="true">★</span><span class="visually-hidden">4 stars</span></label>
+      <input type="radio" name="rating" id="rating-5" value="5" data-testid="rating-5"><label for="rating-5" title="5 stars"><span aria-hidden="true">★</span><span class="visually-hidden">5 stars</span></label>
+    </fieldset>
+    <p>Rate this product: <span class="output" id="rating-value" data-testid="rating-value">not rated</span></p>
+  </section>
+</main>
+<script src="/js/widgets.js"></script>
+</body>
+</html>

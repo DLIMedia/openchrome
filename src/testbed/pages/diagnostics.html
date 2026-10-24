@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console &amp; network — OpenChrome Testbed</title>
+<link rel="stylesheet" href="/testbed.css">
+<script src="/testbed.js"></script>
+<style>
+  .btn-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  #net-results { max-height: 260px; }
+</style>
+</head>
+<body>
+<header class="tb-topbar">
+  <a class="tb-brand" href="/" data-testid="nav-home">← OpenChrome Testbed</a>
+  <span>Console &amp; network</span>
+</header>
+<main>
+  <h1>Console &amp; network diagnostics</h1>
+  <p class="lead">Buttons that write distinctive console messages, raise uncaught errors and rejections, and make network requests that succeed, fail, stall or are blocked by CORS. On load this page logs <code>TB_ONLOAD</code> and requests <code>/api/echo?onload=1</code>.</p>
+
+  <section class="card" aria-labelledby="h-console">
+    <h2 id="h-console">Console messages</h2>
+    <div class="btn-grid">
+      <button type="button" data-testid="console-log-btn" id="console-log-btn">console.log (TB_LOG_1)</button>
+      <button type="button" data-testid="console-info-btn" id="console-info-btn">console.info (TB_INFO_1)</button>
+      <button type="button" data-testid="console-warn-btn" id="console-warn-btn">console.warn (TB_WARN_1)</button>
+      <button type="button" data-testid="console-error-btn" id="console-error-btn">console.error (TB_ERROR_1)</button>
+      <button type="button" data-testid="console-debug-btn" id="console-debug-btn">console.debug (TB_DEBUG_1)</button>
+      <button type="button" data-testid="console-table-btn" id="console-table-btn">console.table (TB_TABLE)</button>
+      <button type="button" data-testid="console-object-btn" id="console-object-btn">console.log with objects (TB_OBJECT)</button>
+      <button type="button" data-testid="console-all-btn" id="console-all-btn" class="secondary">All levels at once</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-errors">
+    <h2 id="h-errors">Errors</h2>
+    <div class="btn-grid">
+      <button type="button" class="danger" data-testid="throw-btn" id="throw-btn">Throw uncaught error (TB_UNCAUGHT)</button>
+      <button type="button" class="danger" data-testid="reject-btn" id="reject-btn">Unhandled promise rejection (TB_REJECTION)</button>
+      <button type="button" class="danger" data-testid="broken-image-btn" id="broken-image-btn">Load an image that 404s</button>
+    </div>
+    <div id="image-slot" style="margin-top:8px"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-network">
+    <h2 id="h-network">Network requests</h2>
+    <div class="btn-grid">
+      <button type="button" data-testid="fetch-get-btn" id="fetch-get-btn">fetch GET /api/echo?x=1</button>
+      <button type="button" data-testid="fetch-post-btn" id="fetch-post-btn">fetch POST /api/echo (JSON)</button>
+      <button type="button" data-testid="xhr-get-btn" id="xhr-get-btn">XHR GET /api/echo?xhr=1</button>
+      <button type="button" data-testid="fetch-404-btn" id="fetch-404-btn">fetch /api/status/404</button>
+      <button type="button" data-testid="fetch-500-btn" id="fetch-500-btn">fetch /api/status/500</button>
+      <button type="button" data-testid="fetch-slow-btn" id="fetch-slow-btn">fetch /api/slow?ms=3000</button>
+      <button type="button" data-testid="fetch-cors-btn" id="fetch-cors-btn">CORS failure (other origin)</button>
+      <button type="button" data-testid="fetch-burst-btn" id="fetch-burst-btn">Burst: 200 requests</button>
+    </div>
+    <p>Burst progress: <span class="output" id="burst-progress" data-testid="burst-progress">idle</span></p>
+    <h3>Results</h3>
+    <pre id="net-results" data-testid="net-results"></pre>
+  </section>
+</main>
+<script src="/js/diagnostics.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "name": "upload_image",
+  "title": "Upload a captured image",
+  "description": "Upload an image OpenChrome captured earlier (a screenshot or zoom; its imageId is shown in that result) into a file input by ref, or drop it onto a drag-and-drop target at coordinate.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "imageId": {
+        "type": "string",
+        "description": "imageId from a screenshot or zoom result."
+      },
+      "ref": {
+        "type": "string",
+        "description": "Ref of a file input."
+      },
+      "coordinate": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "[x, y] of a drop target, in screenshot pixels."
+      },
+      "filename": {
+        "type": "string",
+        "description": "File name to use (default image.jpg)."
+      },
+      "tabId": {
+        "type": "integer",
+        "description": "Tab to upload into. Defaults to the active tab."
+      }
+    },
+    "required": [
+      "imageId"
+    ],
+    "additionalProperties": false
+  },
+  "timeoutMs": 30000,
+  "permission": "upload"
+}

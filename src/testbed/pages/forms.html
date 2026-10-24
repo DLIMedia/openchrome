@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forms — OpenChrome Testbed</title>
+<link rel="stylesheet" href="/testbed.css">
+<script src="/testbed.js"></script>
+<style>
+  .check-list { display: flex; flex-direction: column; gap: 6px; }
+  .inline-label { display: flex; align-items: center; gap: 8px; }
+  #validation-messages:empty { display: none; }
+  #validation-messages { color: var(--danger); }
+  .rich { min-height: 70px; border: 1px solid #b8bfc9; border-radius: 6px; padding: 6px 8px; background: #fff; }
+</style>
+</head>
+<body>
+<header class="tb-topbar">
+  <a class="tb-brand" href="/" data-testid="nav-home">← OpenChrome Testbed</a>
+  <span>Forms</span>
+</header>
+<main>
+  <h1>Forms</h1>
+  <p class="lead">A customer profile form containing every HTML input type, several kinds of select, checkboxes and radios, many labeling styles, and HTML5 validation. Submitting shows the collected data below the form instead of leaving the page.</p>
+
+  <form id="profile-form" data-testid="profile-form" action="/api/echo" method="post" aria-labelledby="profile-heading">
+    <section class="card">
+      <h2 id="profile-heading">Customer profile</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="full-name">Full name *</label>
+          <input id="full-name" name="fullName" type="text" required minlength="2" autocomplete="name" data-testid="full-name">
+        </div>
+        <div class="field">
+          <label for="email">Email address *</label>
+          <input id="email" name="email" type="email" required autocomplete="email" data-testid="email">
+        </div>
+        <div class="field">
+          <label for="password">Password * <span class="hint">(at least 8 characters)</span></label>
+          <input id="password" name="password" type="password" required minlength="8" autocomplete="new-password" data-testid="password">
+        </div>
+        <div class="field">
+          <label for="age">Age</label>
+          <input id="age" name="age" type="number" min="18" max="120" step="1" data-testid="age">
+        </div>
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" placeholder="555-123-4567" title="Format: 555-123-4567" data-testid="phone">
+        </div>
+        <div class="field">
+          <label for="website">Website</label>
+          <input id="website" name="website" type="url" placeholder="https://example.com" data-testid="website">
+        </div>
+        <div class="field">
+          <span class="label" aria-hidden="true">Search keywords</span>
+          <input name="search" type="search" aria-label="Search keywords" data-testid="search">
+        </div>
+        <div class="field">
+          <label for="birth-date">Birth date</label>
+          <input id="birth-date" name="birthDate" type="date" data-testid="birth-date">
+        </div>
+        <div class="field">
+          <label for="contact-time">Preferred contact time</label>
+          <input id="contact-time" name="contactTime" type="time" data-testid="contact-time">
+        </div>
+        <div class="field">
+          <label for="appointment">Appointment</label>
+          <input id="appointment" name="appointment" type="datetime-local" data-testid="appointment">
+        </div>
+        <div class="field">
+          <label for="expiry-month">Card expiry month</label>
+          <input id="expiry-month" name="expiryMonth" type="month" data-testid="expiry-month">
+        </div>
+        <div class="field">
+          <label for="vacation-week">Vacation week</label>
+          <input id="vacation-week" name="vacationWeek" type="week" data-testid="vacation-week">
+        </div>
+        <div class="field">
+          <label for="favorite-color">Favorite color</label>
+          <input id="favorite-color" name="favoriteColor" type="color" value="#3366cc" data-testid="favorite-color">
+        </div>
+        <div class="field">
+          <label for="satisfaction">Satisfaction (0–10)</label>
+          <div class="row" style="margin:0">
+            <input id="satisfaction" name="satisfaction" type="range" min="0" max="10" step="1" value="5" data-testid="satisfaction">
+            <output id="satisfaction-output" for="satisfaction" class="output" data-testid="satisfaction-output">5</output>
+          </div>
+        </div>
+        <input type="hidden" name="formVersion" value="v3" data-testid="hidden-version">
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Files</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="avatar">Profile picture</label>
+          <input id="avatar" name="avatar" type="file" data-testid="avatar">
+        </div>
+        <div class="field">
+          <label for="photos">Gallery photos (images, multiple)</label>
+          <input id="photos" name="photos" type="file" multiple accept="image/*" data-testid="photos">
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>About you</h2>
+      <div class="grid">
+        <div class="field" style="grid-column:1/-1">
+          <label>Short bio
+            <textarea name="bio" rows="4" maxlength="500" data-testid="bio" style="display:block;width:100%;margin-top:4px"></textarea>
+          </label>
+        </div>
+        <div class="field" style="grid-column:1/-1">
+          <span class="label" id="notes-label">Notes (rich text)</span>
+          <div class="rich" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="notes-label" data-testid="notes-editable"></div>
+        </div>
+        <div class="field">
+          <label for="title">Title</label>
+          <select id="title" name="title" data-testid="title">
+            <option value="">Choose…</option>
+            <option>Mr</option>
+            <option>Ms</option>
+            <option>Mx</option>
+            <option>Dr</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="country">Country *</label>
+          <select id="country" name="country" required data-testid="country">
+            <option value="">Select a country</option>
+            <option value="us">United States</option>
+            <option value="ca">Canada</option>
+            <option value="mx">Mexico</option>
+            <option value="gb">United Kingdom</option>
+            <option value="de">Germany</option>
+            <option value="jp">Japan</option>
+            <option value="br">Brazil</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="interests">Interests (hold Ctrl/Cmd for several)</label>
+          <select id="interests" name="interests" multiple size="5" data-testid="interests">
+            <option value="hiking">Hiking</option>
+            <option value="reading">Reading</option>
+            <option value="cooking">Cooking</option>
+            <option value="gaming">Gaming</option>
+            <option value="music">Music</option>
+            <option value="travel">Travel</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="car">Car</label>
+          <select id="car" name="car" data-testid="car">
+            <option value="">Select a car</option>
+            <optgroup label="Swedish cars">
+              <option value="volvo">Volvo</option>
+              <option value="saab">Saab</option>
+            </optgroup>
+            <optgroup label="German cars">
+              <option value="mercedes">Mercedes</option>
+              <option value="audi">Audi</option>
+              <option value="bmw">BMW</option>
+            </optgroup>
+            <optgroup label="Japanese cars">
+              <option value="toyota">Toyota</option>
+              <option value="honda">Honda</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="field">
+          <label for="browser">Favorite browser</label>
+          <input id="browser" name="browser" list="browser-list" autocomplete="off" data-testid="browser">
+          <datalist id="browser-list">
+            <option value="Chrome"></option>
+            <option value="Chromium"></option>
+            <option value="Firefox"></option>
+            <option value="Safari"></option>
+            <option value="Edge"></option>
+            <option value="Opera"></option>
+          </datalist>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Preferences</h2>
+      <div class="grid">
+        <div class="check-list">
+          <label class="inline-label"><input type="checkbox" name="newsletter" value="yes" checked data-testid="newsletter"> Subscribe to the newsletter</label>
+          <label class="inline-label"><input type="checkbox" name="notifyAll" value="yes" id="notify-all" data-testid="notify-all"> All notifications</label>
+          <div style="padding-left:24px" class="check-list">
+            <label class="inline-label"><input type="checkbox" name="notify" value="email" class="notify-child" checked data-testid="notify-email"> Email notifications</label>
+            <label class="inline-label"><input type="checkbox" name="notify" value="sms" class="notify-child" data-testid="notify-sms"> SMS notifications</label>
+          </div>
+          <div class="inline-label">
+            <input type="checkbox" id="terms" name="terms" value="accepted" required data-testid="terms">
+            <label for="terms">I accept the terms and conditions *</label>
+          </div>
+        </div>
+        <fieldset>
+          <legend>Preferred contact method</legend>
+          <div class="check-list">
+            <label class="inline-label"><input type="radio" name="contactMethod" value="email" checked data-testid="contact-email"> Email</label>
+            <label class="inline-label"><input type="radio" name="contactMethod" value="phone" data-testid="contact-phone"> Phone call</label>
+            <label class="inline-label"><input type="radio" name="contactMethod" value="sms" data-testid="contact-sms"> Text message</label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Labeling variety</h2>
+      <p class="hint">Each field below is labeled a different way (or not at all).</p>
+      <div class="grid">
+        <div class="field">
+          <span class="label" id="company-label">Company</span>
+          <input name="company" aria-labelledby="company-label" data-testid="company">
+        </div>
+        <div class="field">
+          <input name="referralCode" placeholder="Referral code" data-testid="referral-code">
+        </div>
+        <div class="field">
+          <input name="middleInitial" title="Middle initial" maxlength="1" size="2" data-testid="middle-initial">
+        </div>
+        <div class="field">
+          <div class="row" style="margin:0"><span>Nickname</span> <input name="nickname" data-testid="nickname"></div>
+        </div>
+        <div class="field">
+          <label for="account-id">Account ID</label>
+          <input id="account-id" name="accountId" value="ACCT-0001" disabled data-testid="account-id">
+        </div>
+        <div class="field">
+          <label for="member-since">Member since</label>
+          <input id="member-since" name="memberSince" value="2019-04-01" readonly data-testid="member-since">
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" aria-disabled="true" id="upgrade-btn" data-testid="upgrade-btn">Upgrade plan (unavailable)</button>
+        <span class="hint" id="upgrade-result" data-testid="upgrade-result"></span>
+      </div>
+    </section>
+
+    <ul id="validation-messages" data-testid="validation-messages" aria-live="polite"></ul>
+    <div class="row">
+      <button type="submit" data-testid="submit-btn">Save profile</button>
+      <button type="reset" class="secondary" data-testid="reset-btn">Reset form</button>
+      <span id="submit-status" class="hint" data-testid="submit-status" role="status"></span>
+    </div>
+  </form>
+
+  <section class="card" aria-labelledby="result-heading">
+    <h2 id="result-heading">Submitted data</h2>
+    <pre id="form-result" data-testid="form-result"></pre>
+  </section>
+
+  <section class="card" aria-labelledby="echo-heading">
+    <h2 id="echo-heading">Server search (real navigation)</h2>
+    <p class="hint">This form really submits with GET to <code>/api/echo</code> and navigates away from this page.</p>
+    <form action="/api/echo" method="get" target="_self" data-testid="echo-form">
+      <div class="row">
+        <label for="echo-q">Search query</label>
+        <input id="echo-q" name="q" type="text" data-testid="echo-q">
+        <label for="echo-sort">Sort</label>
+        <select id="echo-sort" name="sort" data-testid="echo-sort">
+          <option value="relevance">Relevance</option>
+          <option value="newest">Newest</option>
+        </select>
+        <button type="submit" data-testid="echo-submit">Search via server</button>
+      </div>
+    </form>
+  </section>
+</main>
+<script src="/js/forms.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "navigate",
+  "title": "Navigate a tab",
+  "description": "Load a URL in a tab, or move through its history with url \"back\" or \"forward\". Waits for the page to finish loading (up to about 30 seconds) and returns the final URL and title. https:// is assumed when no scheme is given.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Destination URL, or \"back\" / \"forward\"."
+      },
+      "tabId": {
+        "type": "integer",
+        "description": "Tab to navigate. Defaults to the active tab."
+      }
+    },
+    "required": ["url"],
+    "additionalProperties": false
+  },
+  "timeoutMs": 60000,
+  "permission": "navigate"
+}

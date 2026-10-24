@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stress — OpenChrome Testbed</title>
+<link rel="stylesheet" href="/testbed.css">
+<script src="/testbed.js"></script>
+<style>
+  .btn-group { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+  .btn-group button { font-size: 12px; padding: 3px 7px; }
+  .inputs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 12px; }
+  .inputs label { display: flex; flex-direction: column; font-size: 12px; }
+  .inputs input { min-height: 26px !important; padding: 2px 6px !important; font-size: 12px; }
+  .links { columns: 4 160px; font-size: 13px; }
+  .deep { padding-left: 4px; border-left: 1px solid #e2e8f0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px; }
+  .mini-card { border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font-size: 12px; background: #fff; }
+  .mini-card h4 { margin: 0; font-size: 13px; }
+  .mini-card p { margin: 2px 0; color: var(--muted); }
+  .long-list { columns: 5 140px; font-size: 12px; }
+  #needle { background: #b45309; border-color: #b45309; }
+</style>
+</head>
+<body>
+<header class="tb-topbar">
+  <a class="tb-brand" href="/" data-testid="nav-home">← OpenChrome Testbed</a>
+  <span>Stress</span>
+</header>
+<main>
+  <h1>Stress test</h1>
+  <p class="lead">About 6000 elements generated deterministically on load: 1000 buttons, 500 inputs, 300 links, 300 cards, a 2000-item list and a 40-level deep chain of nested elements with one special button ("Find the needle") at the bottom of it.</p>
+  <section class="card" aria-labelledby="h-status">
+    <h2 id="h-status">Status</h2>
+    <p>Total elements on page: <span class="output" id="element-count" data-testid="element-count">generating…</span> · last clicked: <span class="output" id="last-clicked" data-testid="last-clicked">none</span></p>
+    <p id="needle-result" data-testid="needle-result" role="status">The needle has not been found yet.</p>
+  </section>
+  <div id="stress-root" data-testid="stress-root"></div>
+</main>
+<script src="/js/stress.js"></script>
+</body>
+</html>

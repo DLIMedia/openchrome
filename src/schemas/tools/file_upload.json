@@ -1,0 +1,33 @@
+{
+  "name": "file_upload",
+  "title": "Upload local files",
+  "description": "Put files from the local filesystem into a file input, by ref. Do not click file inputs or upload buttons: that opens a native file picker you cannot see or control.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "paths": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "description": "Absolute paths of files on this computer."
+      },
+      "ref": {
+        "type": "string",
+        "description": "Ref of the <input type=file> element."
+      },
+      "tabId": {
+        "type": "integer",
+        "description": "Tab containing the input. Defaults to the active tab."
+      }
+    },
+    "required": [
+      "paths",
+      "ref"
+    ],
+    "additionalProperties": false
+  },
+  "timeoutMs": 30000,
+  "permission": "upload"
+}

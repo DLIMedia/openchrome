@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript dialogs — OpenChrome Testbed</title>
+<link rel="stylesheet" href="/testbed.css">
+<script src="/testbed.js"></script>
+</head>
+<body>
+<header class="tb-topbar">
+  <a class="tb-brand" href="/" data-testid="nav-home">← OpenChrome Testbed</a>
+  <span>JavaScript dialogs</span>
+</header>
+<main>
+  <h1>JavaScript dialogs</h1>
+  <p class="lead">Native browser dialogs block the page until they are handled: alert, confirm, prompt, the "leave site?" beforeunload prompt, and popup windows.</p>
+
+  <section class="card" aria-labelledby="h-alert">
+    <h2 id="h-alert">alert, confirm and prompt</h2>
+    <div class="row">
+      <button type="button" id="alert-btn" data-testid="alert-btn">Show alert</button>
+      <span>Result: <span class="output" id="alert-result" data-testid="alert-result">not shown</span></span>
+    </div>
+    <div class="row">
+      <button type="button" id="alert-delayed-btn" class="secondary" data-testid="alert-delayed-btn">Show alert in 2 seconds</button>
+      <span>Result: <span class="output" id="alert-delayed-result" data-testid="alert-delayed-result">not shown</span></span>
+    </div>
+    <div class="row">
+      <button type="button" id="confirm-btn" data-testid="confirm-btn">Show confirm</button>
+      <span>Result: <span class="output" id="confirm-result" data-testid="confirm-result">not asked</span></span>
+    </div>
+    <div class="row">
+      <button type="button" id="prompt-btn" data-testid="prompt-btn">Show prompt</button>
+      <span>Result: <span class="output" id="prompt-result" data-testid="prompt-result">not asked</span></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-unload">
+    <h2 id="h-unload">Leave-page warning (beforeunload)</h2>
+    <div class="row">
+      <label><input type="checkbox" id="beforeunload-toggle" data-testid="beforeunload-toggle"> Warn before leaving this page (unsaved changes)</label>
+    </div>
+    <p class="hint">Chrome only shows the warning if you have interacted with the page. Try the links below after enabling it.</p>
+    <div class="row">
+      <a href="/index.html" id="leave-link" data-testid="leave-link">Leave to the testbed index</a>
+      <button type="button" class="secondary" id="reload-btn" data-testid="reload-btn">Reload this page</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-popup">
+    <h2 id="h-popup">Popups and new windows</h2>
+    <div class="row">
+      <button type="button" id="popup-btn" data-testid="popup-btn">Open popup window</button>
+      <button type="button" id="new-tab-btn" class="secondary" data-testid="new-tab-btn">Open forms in a new tab</button>
+      <button type="button" id="close-popup-btn" class="secondary" data-testid="close-popup-btn">Close popup</button>
+    </div>
+    <p>Popup status: <span class="output" id="popup-result" data-testid="popup-result">none opened</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-history">
+    <h2 id="h-history">Dialog history</h2>
+    <pre id="dialog-log" data-testid="dialog-log"></pre>
+  </section>
+</main>
+<script src="/js/dialogs.js"></script>
+</body>
+</html>

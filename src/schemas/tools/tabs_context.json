@@ -1,0 +1,18 @@
+{
+  "name": "tabs_context",
+  "title": "List browser tabs",
+  "description": "List the user's open Chrome tabs with their tabId, title and URL. Tabs in the \"OpenChrome\" tab group are the agent's working tabs; other tabs belong to the user. Call this first to learn which tabId to pass to other tools, and again whenever you are unsure which tabs exist. Set createIfEmpty to open a fresh working tab when the OpenChrome group has none.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "createIfEmpty": {
+        "type": "boolean",
+        "description": "If the OpenChrome tab group has no tabs, create a new blank tab in it."
+      }
+    },
+    "additionalProperties": false
+  },
+  "annotations": { "readOnlyHint": true },
+  "timeoutMs": 15000,
+  "permission": "none"
+}

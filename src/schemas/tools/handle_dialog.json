@@ -1,0 +1,28 @@
+{
+  "name": "handle_dialog",
+  "title": "Answer a JavaScript dialog",
+  "description": "Accept or dismiss a JavaScript confirm, prompt or \"leave page?\" dialog that is blocking a tab (alerts are dismissed automatically). Tools report dialog_open when this is needed.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "accept": {
+        "type": "boolean",
+        "description": "true to press OK/Leave, false to press Cancel."
+      },
+      "promptText": {
+        "type": "string",
+        "description": "Text to enter when answering a prompt dialog."
+      },
+      "tabId": {
+        "type": "integer",
+        "description": "Tab with the dialog. Defaults to the active tab."
+      }
+    },
+    "required": [
+      "accept"
+    ],
+    "additionalProperties": false
+  },
+  "timeoutMs": 15000,
+  "permission": "click"
+}

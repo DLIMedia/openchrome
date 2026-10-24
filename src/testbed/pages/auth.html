@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login — OpenChrome Testbed</title>
+<link rel="stylesheet" href="/testbed.css">
+<script src="/testbed.js"></script>
+<style>
+  .login-card { max-width: 420px; }
+  .login-card .field { margin-bottom: 12px; }
+  .secret { padding: 12px 14px; border-radius: 6px; background: #ecfdf5; border: 1px solid #a7f3d0; }
+  .error { color: var(--danger); }
+</style>
+</head>
+<body>
+<header class="tb-topbar">
+  <a class="tb-brand" href="/" data-testid="nav-home">← OpenChrome Testbed</a>
+  <span>Login</span>
+</header>
+<main>
+  <h1>Account login</h1>
+  <p class="lead">A cookie-based login. Signing in posts the form to <code>/api/login</code>, which sets the <code>tb_session</code> cookie and redirects back here. Any non-empty username and password are accepted.</p>
+
+  <p id="auth-status" role="status" data-testid="auth-status">Checking your session…</p>
+
+  <section class="card login-card" id="login-section" aria-labelledby="h-login" hidden data-testid="login-section">
+    <h2 id="h-login">Sign in</h2>
+    <p class="error" id="login-error" role="alert" hidden data-testid="login-error">Please enter both a username and a password.</p>
+    <form id="login-form" method="post" action="/api/login" data-testid="login-form">
+      <div class="field">
+        <label for="login-username">Username</label>
+        <input id="login-username" name="username" autocomplete="username" required data-testid="login-username">
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required data-testid="login-password">
+      </div>
+      <div class="field">
+        <label><input type="checkbox" name="remember" value="1" data-testid="login-remember"> Keep me signed in</label>
+      </div>
+      <button type="submit" data-testid="login-submit">Sign in</button>
+    </form>
+  </section>
+
+  <section class="card" id="welcome-section" aria-labelledby="welcome" hidden data-testid="welcome-section">
+    <h2 id="welcome" data-testid="welcome">Welcome</h2>
+    <div class="secret" id="secret-content" data-testid="secret-content">
+      <p><strong>Protected content.</strong> Only signed-in users can see this.</p>
+      <p>Your secret token is <code>TB_SECRET_CONTENT</code>.</p>
+    </div>
+    <div class="row">
+      <button type="button" class="secondary" id="logout-btn" data-testid="logout-btn">Log out</button>
+    </div>
+  </section>
+</main>
+<script src="/js/auth.js"></script>
+</body>
+</html>

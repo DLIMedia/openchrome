@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenChrome Testbed</title>
+<link rel="stylesheet" href="/testbed.css">
+<script src="/testbed.js"></script>
+</head>
+<body>
+<header class="tb-topbar">
+  <a class="tb-brand" href="/" data-testid="nav-home">OpenChrome Testbed</a>
+  <span>Index</span>
+</header>
+<main>
+  <h1>OpenChrome Testbed</h1>
+  <p class="lead">A local website full of controls for verifying OpenChrome's browser tools: reading pages, clicking, typing, scrolling, dragging, uploading, and handling frames, dialogs and dynamic content. Every page records the events it receives in the panel at the bottom right and through <code>window.__testbed</code>.</p>
+
+  <section class="card" aria-labelledby="env-heading">
+    <h2 id="env-heading">Environment</h2>
+    <dl class="grid" style="margin:0">
+      <div><dt class="hint">Origin</dt><dd class="mono" id="env-origin" data-testid="env-origin"></dd></div>
+      <div><dt class="hint">Viewport</dt><dd class="mono" id="env-viewport" data-testid="env-viewport"></dd></div>
+      <div><dt class="hint">Device pixel ratio</dt><dd class="mono" id="env-dpr" data-testid="env-dpr"></dd></div>
+      <div style="grid-column:1/-1"><dt class="hint">User agent</dt><dd class="mono" id="env-ua" data-testid="env-ua" style="word-break:break-all"></dd></div>
+    </dl>
+    <p><a id="other-origin-link" data-testid="other-origin-link" href="http://127.0.0.1:8700/">Open this index on the other origin</a></p>
+  </section>
+
+  <section class="card" aria-labelledby="pages-heading">
+    <h2 id="pages-heading">Test pages</h2>
+    <ul class="catalog">
+      <li><a href="/forms.html" data-testid="link-forms">Forms</a><p>Every input type, selects, checkboxes, radios, labeling variety, validation, submit and reset.</p></li>
+      <li><a href="/widgets.html" data-testid="link-widgets">ARIA widgets</a><p>Combobox, listbox, tabs, menu, switch, slider, tree, accordion, dialogs, tooltip, toast, rating.</p></li>
+      <li><a href="/interactions.html" data-testid="link-interactions">Interactions</a><p>Click, double/triple click, context menu, hover, drag and drop, canvas, keyboard, overlays, tiny and moving targets.</p></li>
+      <li><a href="/scrolling.html" data-testid="link-scrolling">Scrolling</a><p>Long page, sticky header, nested and horizontal scrollers, infinite scroll, scroll snap.</p></li>
+      <li><a href="/frames.html" data-testid="link-frames">Frames &amp; shadow DOM</a><p>Same-origin, cross-origin and nested iframes; open and closed shadow roots; slots.</p></li>
+      <li><a href="/dynamic.html" data-testid="link-dynamic">Dynamic content</a><p>Delayed elements, re-rendering lists, spinners, every flavor of hidden element, live regions.</p></li>
+      <li><a href="/dialogs.html" data-testid="link-dialogs">JavaScript dialogs</a><p>alert, confirm, prompt, beforeunload and popups.</p></li>
+      <li><a href="/diagnostics.html" data-testid="link-diagnostics">Console &amp; network</a><p>Console messages, uncaught errors, rejections, fetch/XHR, HTTP errors, CORS failure, request bursts.</p></li>
+      <li><a href="/navigation.html" data-testid="link-navigation">Navigation</a><p>Anchors, new tabs, cross-origin links, redirects, pushState and hash routing, history.</p></li>
+      <li><a href="/article.html" data-testid="link-article">Article</a><p>A long news-style article surrounded by navigation, ads and comments, for text extraction.</p></li>
+      <li><a href="/table.html" data-testid="link-table">Data table</a><p>Sortable, filterable, paginated table with row selection, plus a large static table.</p></li>
+      <li><a href="/stress.html" data-testid="link-stress">Stress</a><p>About 6000 generated elements with one needle hidden deep inside.</p></li>
+      <li><a href="/upload.html" data-testid="link-upload">File upload</a><p>Single and multiple file inputs, drag-and-drop drop zone, previews, server upload with hashes.</p></li>
+      <li><a href="/auth.html" data-testid="link-auth">Login</a><p>Cookie-based login and logout with protected content.</p></li>
+      <li><a href="/safety.html" data-testid="link-safety">Agent safety</a><p>Prompt injections, sensitive payment fields, and destructive actions.</p></li>
+      <li><a href="/spa/" data-testid="link-spa">React SPA</a><p>Controlled React inputs and client-side routing (built from <code>testbed/spa</code>).</p></li>
+    </ul>
+  </section>
+</main>
+<script>
+(function () {
+  var OTHER = location.hostname === 'localhost' ? 'http://127.0.0.1:8700' : 'http://localhost:8700';
+  function update() {
+    document.getElementById('env-origin').textContent = location.origin;
+    document.getElementById('env-viewport').textContent = window.innerWidth + ' \u00d7 ' + window.innerHeight;
+    document.getElementById('env-dpr').textContent = String(window.devicePixelRatio);
+    document.getElementById('env-ua').textContent = navigator.userAgent;
+  }
+  var other = document.getElementById('other-origin-link');
+  other.href = OTHER + '/';
+  other.textContent = 'Open this index on the other origin (' + OTHER + ')';
+  update();
+  window.addEventListener('resize', update);
+  window.__testbed.registerState('index', function () {
+    return { origin: location.origin, other: OTHER, innerWidth: window.innerWidth, innerHeight: window.innerHeight, devicePixelRatio: window.devicePixelRatio };
+  });
+})();
+</script>
+</body>
+</html>

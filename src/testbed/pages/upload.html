@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File upload — OpenChrome Testbed</title>
+<link rel="stylesheet" href="/testbed.css">
+<script src="/testbed.js"></script>
+<style>
+  .drop-zone { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 150px; cursor: pointer; }
+  .file-list { list-style: none; padding: 0; margin: 8px 0; font-size: 14px; }
+  .file-list li { padding: 4px 0; border-bottom: 1px solid #eef0f3; font-family: ui-monospace, monospace; font-size: 13px; }
+  .previews { display: flex; flex-wrap: wrap; gap: 8px; }
+  .previews figure { margin: 0; width: 120px; font-size: 11px; text-align: center; word-break: break-all; }
+  .previews img { width: 120px; height: 90px; object-fit: cover; border: 1px solid var(--border); border-radius: 4px; background: #f1f5f9; }
+</style>
+</head>
+<body>
+<header class="tb-topbar">
+  <a class="tb-brand" href="/" data-testid="nav-home">← OpenChrome Testbed</a>
+  <span>File upload</span>
+</header>
+<main>
+  <h1>File upload</h1>
+  <p class="lead">Choose files with a single-file input, a multiple-file input, or by dropping them on the drop zone. Images get a preview. "Upload all files" posts everything to <code>/api/upload</code>, which returns each file's size and SHA-256 hash.</p>
+
+  <section class="card" aria-labelledby="h-inputs">
+    <h2 id="h-inputs">File inputs</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="upload-single">Resume (single file)</label>
+        <input id="upload-single" type="file" data-testid="upload-single">
+      </div>
+      <div class="field">
+        <label for="upload-multiple">Attachments (multiple files)</label>
+        <input id="upload-multiple" type="file" multiple data-testid="upload-multiple">
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-drop">
+    <h2 id="h-drop">Drag and drop</h2>
+    <div class="zone drop-zone" id="drop-zone" role="button" tabindex="0" aria-describedby="drop-help" data-testid="drop-zone">
+      <strong>Drop files here</strong>
+      <span id="drop-help" class="hint">or press this area to browse</span>
+    </div>
+    <input type="file" id="drop-zone-input" multiple hidden data-testid="drop-zone-input">
+  </section>
+
+  <section class="card" aria-labelledby="h-selected">
+    <h2 id="h-selected">Selected files</h2>
+    <ul class="file-list" id="file-list" data-testid="file-list"></ul>
+    <div class="previews" id="previews" data-testid="previews"></div>
+    <div class="row">
+      <button type="button" id="upload-submit" data-testid="upload-submit">Upload all files</button>
+      <button type="button" class="secondary" id="upload-clear" data-testid="upload-clear">Clear</button>
+      <span id="upload-status" class="hint" role="status" data-testid="upload-status"></span>
+    </div>
+    <h3>Server response</h3>
+    <pre id="upload-response" data-testid="upload-response"></pre>
+  </section>
+</main>
+<script src="/js/upload.js"></script>
+</body>
+</html>

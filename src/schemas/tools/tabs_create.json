@@ -1,0 +1,17 @@
+{
+  "name": "tabs_create",
+  "title": "Open a new tab",
+  "description": "Open a new tab in the OpenChrome tab group and make it active. Optionally load a URL. Returns the new tabId. Prefer this over navigating away from a tab the user is using.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "URL to open. https:// is assumed when no scheme is given. Omit for a blank tab."
+      }
+    },
+    "additionalProperties": false
+  },
+  "timeoutMs": 60000,
+  "permission": "navigate"
+}

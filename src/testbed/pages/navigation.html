@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigation — OpenChrome Testbed</title>
+<link rel="stylesheet" href="/testbed.css">
+<script src="/testbed.js"></script>
+<style>
+  .anchor-section { min-height: 500px; scroll-margin-top: 10px; }
+  .view { padding: 12px 14px; border-radius: 6px; background: #f1f5f9; border: 1px solid var(--border); }
+  .link-list li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<header class="tb-topbar">
+  <a class="tb-brand" href="/" data-testid="nav-home">← OpenChrome Testbed</a>
+  <span>Navigation</span>
+</header>
+<main>
+  <h1>Navigation</h1>
+  <p class="lead">Links and routing: same-page anchors, new tabs, cross-origin links, server redirects, a pushState router, a hash router, and history controls.</p>
+
+  <section class="card" aria-labelledby="h-links">
+    <h2 id="h-links">Links</h2>
+    <ul class="link-list">
+      <li>Jump on this page: <a href="#section-a" data-testid="anchor-a">Section A</a> · <a href="#section-b" data-testid="anchor-b">Section B</a> · <a href="#section-c" data-testid="anchor-c">Section C</a></li>
+      <li><a href="/forms.html" target="_blank" rel="noopener" data-testid="new-tab-link">Open the forms page in a new tab</a></li>
+      <li><a href="http://127.0.0.1:8700/navigation.html" id="other-origin-link" data-testid="other-origin-link">This page on the other origin</a></li>
+      <li><a href="/api/redirect?to=/forms.html" data-testid="redirect-link">Go to forms through a server redirect</a></li>
+      <li><a href="/article.html" data-testid="article-link">Read the lighthouse article</a></li>
+      <li><a href="/does-not-exist.html" data-testid="broken-link">A link to a missing page (404)</a></li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="h-push">
+    <h2 id="h-push">pushState router</h2>
+    <nav aria-label="Router" class="row">
+      <button type="button" data-route="home" data-testid="route-home">Home</button>
+      <button type="button" data-route="about" data-testid="route-about">About</button>
+      <button type="button" data-route="contact" data-testid="route-contact">Contact</button>
+      <a href="/navigation.html?route=pricing" data-route="pricing" data-testid="route-pricing-link">Pricing (link)</a>
+    </nav>
+    <div class="view" id="route-view" role="region" aria-live="polite" aria-label="Current route" data-testid="route-view"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-hash">
+    <h2 id="h-hash">Hash router</h2>
+    <nav aria-label="Mailbox" class="row">
+      <a href="#/inbox" data-testid="hash-inbox">Inbox</a>
+      <a href="#/sent" data-testid="hash-sent">Sent</a>
+      <a href="#/drafts" data-testid="hash-drafts">Drafts</a>
+    </nav>
+    <div class="view" id="hash-view" role="region" aria-live="polite" aria-label="Current mailbox" data-testid="hash-view"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-history">
+    <h2 id="h-history">History</h2>
+    <div class="row">
+      <button type="button" class="secondary" id="history-back" data-testid="history-back">Back</button>
+      <button type="button" class="secondary" id="history-forward" data-testid="history-forward">Forward</button>
+      <span>history.length: <span class="output" id="history-length" data-testid="history-length"></span></span>
+      <span>URL: <span class="output" id="current-url" data-testid="current-url"></span></span>
+    </div>
+  </section>
+
+  <section class="card anchor-section" id="section-a" aria-labelledby="section-a-h">
+    <h2 id="section-a-h">Section A</h2>
+    <p>Anchor target A. The URL fragment should now be <code>#section-a</code>.</p>
+  </section>
+  <section class="card anchor-section" id="section-b" aria-labelledby="section-b-h">
+    <h2 id="section-b-h">Section B</h2>
+    <p>Anchor target B. The URL fragment should now be <code>#section-b</code>.</p>
+  </section>
+  <section class="card anchor-section" id="section-c" aria-labelledby="section-c-h">
+    <h2 id="section-c-h">Section C</h2>
+    <p>Anchor target C. The URL fragment should now be <code>#section-c</code>.</p>
+  </section>
+</main>
+<script src="/js/navigation.js"></script>
+</body>
+</html>
